@@ -167,6 +167,18 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Enforce canonical non-www domain
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.halatechnology.ae',
+          },
+        ],
+        destination: 'https://halatechnology.ae/:path*',
+        permanent: true,
+      },
       {
         source: '/our-team',
         destination: '/about',
