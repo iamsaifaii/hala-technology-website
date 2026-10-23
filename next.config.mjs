@@ -319,6 +319,31 @@ const nextConfig = {
         destination: '/web-development-services-in-dubai',
         permanent: true,
       },
+      {
+        source: '/graphic-design',
+        destination: '/graphic-design-services-in-dubai',
+        permanent: true,
+      },
+      {
+        source: '/video-editing',
+        destination: '/video-editing-services-dubai',
+        permanent: true,
+      },
+      {
+        source: '/content-creation',
+        destination: '/content-creation-services',
+        permanent: true,
+      },
+      {
+        source: '/web-development',
+        destination: '/web-development-services-in-dubai',
+        permanent: true,
+      },
+      {
+        source: '/whatsapp',
+        destination: '/whatsapp-automation-services',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

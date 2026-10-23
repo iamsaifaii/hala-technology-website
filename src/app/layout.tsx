@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   // made /faqs, /privacy-policy, /cookie-policy and /terms-and-conditions all
   // declare the homepage as their canonical. Each page declares its own.
   verification: {
-    google: 'iqVtPQGgcUg2102iIvUj2QseZ2d6Y7GNkRnbqLxQ678',
+    google: '7iQC4tXQ9Vn9_-q-7MdnPV5ErAx2tvqXK10K7EL2h6I',
   },
 };
 
@@ -85,6 +85,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable}`}>
       <head>
+        <meta name="google-site-verification" content="7iQC4tXQ9Vn9_-q-7MdnPV5ErAx2tvqXK10K7EL2h6I" />
         {/*
           Consent Mode v2 defaults. This MUST run before GTM so that no tag can
           write storage before the visitor has chosen. CookieBanner flips these
