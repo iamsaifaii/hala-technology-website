@@ -35,22 +35,12 @@ export default function ConsentGatedScripts() {
 
   return (
     <>
-      {/* GoHighLevel Chat Widget */}
-      <Script
-        src="https://widgets.leadconnectorhq.com/loader.js"
-        data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-        data-widget-id="6a29d9d08eebf2dcc67d51e9"
-        strategy="lazyOnload"
-      />
-
       {/* HubSpot Embed Script */}
       <Script
         id="hs-script-loader"
         src="https://js-na2.hs-scripts.com/247325874.js"
         strategy="afterInteractive"
       />
-
-      {/* GoHighLevel External Tracking now loads unconditionally in app/layout.tsx */}
     </>
   );
 }

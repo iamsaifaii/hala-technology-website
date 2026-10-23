@@ -70,12 +70,19 @@ export default function PPCHero() {
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
         <form
+          id="ppc-hero-form"
+          name="ppc-hero-form"
+          data-form-name="PPC Hero Form"
+          data-formid="ppc-hero-form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'ppc-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >
+          <label htmlFor="ppc-hero-email" className="sr-only">Work Email</label>
           <input
+            id="ppc-hero-email"
             type="email"
             name="email"
+            data-name="email"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -84,6 +91,7 @@ export default function PPCHero() {
           />
           <button
             type="submit"
+            data-submission-type="submit"
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
           >
             Launch PPC Campaign

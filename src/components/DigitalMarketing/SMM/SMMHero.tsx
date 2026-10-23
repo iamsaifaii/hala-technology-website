@@ -70,12 +70,19 @@ export default function SMMHero() {
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
         <form
+          id="smm-hero-form"
+          name="smm-hero-form"
+          data-form-name="SMM Hero Form"
+          data-formid="smm-hero-form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'smm-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >
+          <label htmlFor="smm-hero-email" className="sr-only">Work Email</label>
           <input
+            id="smm-hero-email"
             type="email"
             name="email"
+            data-name="email"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -84,6 +91,7 @@ export default function SMMHero() {
           />
           <button
             type="submit"
+            data-submission-type="submit"
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
           >
             Grow Your Social Presence

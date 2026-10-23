@@ -72,12 +72,19 @@ export default function AIAgentHero() {
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
         <form
+          id="ai-agent-hero-form"
+          name="ai-agent-hero-form"
+          data-form-name="AI Agent Hero Form"
+          data-formid="ai-agent-hero-form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'ai-agent-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >
+          <label htmlFor="ai-agent-hero-email" className="sr-only">Work Email</label>
           <input
+            id="ai-agent-hero-email"
             type="email"
             name="email"
+            data-name="email"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -86,6 +93,7 @@ export default function AIAgentHero() {
           />
           <button
             type="submit"
+            data-submission-type="submit"
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
           >
             Deploy Your AI Agent

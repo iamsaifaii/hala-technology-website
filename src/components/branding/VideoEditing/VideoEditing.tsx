@@ -70,20 +70,28 @@ export default function VideoEditing() {
 
           {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
           <form
+            id="video-editing-hero-form"
+            name="video-editing-hero-form"
+            data-form-name="Video Editing Hero Form"
+            data-formid="video-editing-hero-form"
             onSubmit={(e) => { e.preventDefault(); captureLead(email, 'video-editing-hero'); openModal(); }}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
           >
+            <label htmlFor="video-editing-hero-email" className="sr-only">Work Email</label>
             <input
+              id="video-editing-hero-email"
               type="email"
               name="email"
+              data-name="email"
               autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your work email"
               className="flex-1 w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/45 text-[14px] font-medium px-4 py-3.5 rounded-xl outline-none focus:border-[#007FFF]/70 transition-colors text-center sm:text-left"
             />
             <button
               type="submit"
+              data-submission-type="submit"
               className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
             >
               Let's Make It Happen

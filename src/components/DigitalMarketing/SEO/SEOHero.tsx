@@ -70,12 +70,19 @@ export default function SEOHero() {
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
         <form
+          id="seo-hero-form"
+          name="seo-hero-form"
+          data-form-name="SEO Hero Form"
+          data-formid="seo-hero-form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'seo-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >
+          <label htmlFor="seo-hero-email" className="sr-only">Work Email</label>
           <input
+            id="seo-hero-email"
             type="email"
             name="email"
+            data-name="email"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -84,6 +91,7 @@ export default function SEOHero() {
           />
           <button
             type="submit"
+            data-submission-type="submit"
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
           >
             Audit Your Website

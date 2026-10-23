@@ -392,21 +392,32 @@ export default function ContactCTA({
           </button>
         </div>
 
-        <form id="booking-form" name="booking-form" data-lenis-prevent="true" className="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1 custom-scrollbar" onSubmit={handleSubmit}>
+        <form
+          id="booking-form"
+          name="booking-form"
+          data-form-name="Booking Form"
+          data-formid="booking-form"
+          data-lenis-prevent="true"
+          className="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1 custom-scrollbar"
+          onSubmit={handleSubmit}
+        >
           {/*
             GoHighLevel external tracking reads fields via `new FormData(form)`:
             it only sees inputs with a `name`, and it skips type="hidden".
             Services (toggle pills) and the chosen slot aren't real inputs, so
             they are mirrored here as visually hidden, read-only text inputs.
           */}
-          <input type="text" name="services" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.services.join(', ')} />
-          <input type="text" name="appointment_date" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedDate ? selectedDate.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : ''} />
-          <input type="text" name="appointment_time" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedTime ?? ''} />
+          <label htmlFor="booking-services" className="sr-only">Services Needed</label>
+          <input id="booking-services" type="text" name="services" data-name="services" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.services.join(', ')} />
+          <label htmlFor="booking-appointment-date" className="sr-only">Appointment Date</label>
+          <input id="booking-appointment-date" type="text" name="appointment_date" data-name="appointment_date" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedDate ? selectedDate.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : ''} />
+          <label htmlFor="booking-appointment-time" className="sr-only">Appointment Time</label>
+          <input id="booking-appointment-time" type="text" name="appointment_time" data-name="appointment_time" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedTime ?? ''} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-name" className="text-[11px] font-semibold text-white/90">Full Name *</label>
               <input
-                id="booking-name" name="name" autoComplete="name"
+                id="booking-name" name="name" data-name="name" autoComplete="name"
                 type="text" required
                 value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })}
                 placeholder="John Doe"
@@ -417,7 +428,7 @@ export default function ContactCTA({
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-email" className="text-[11px] font-semibold text-white/90">Work Email *</label>
               <input
-                id="booking-email" name="email" autoComplete="email"
+                id="booking-email" name="email" data-name="email" autoComplete="email"
                 type="email" required
                 value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })}
                 placeholder="john@company.com"
@@ -430,7 +441,7 @@ export default function ContactCTA({
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-job-title" className="text-[11px] font-semibold text-white/90">Job Title</label>
               <input
-                id="booking-job-title" name="job_title" autoComplete="organization-title"
+                id="booking-job-title" name="job_title" data-name="job_title" autoComplete="organization-title"
                 type="text"
                 value={formData.jobTitle} onChange={e => setFormData({ ...formData, jobTitle: e.target.value })}
                 placeholder="Marketing Director"
@@ -441,7 +452,7 @@ export default function ContactCTA({
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-country" className="text-[11px] font-semibold text-white/90">Country</label>
               <input
-                id="booking-country" name="country" autoComplete="country-name"
+                id="booking-country" name="country" data-name="country" autoComplete="country-name"
                 type="text"
                 value={formData.country} onChange={e => setFormData({ ...formData, country: e.target.value })}
                 placeholder="United Arab Emirates"
@@ -479,7 +490,7 @@ export default function ContactCTA({
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-budget" className="text-[11px] font-semibold text-white/90">Est. Monthly Budget (AED)</label>
               <select
-                id="booking-budget" name="budget"
+                id="booking-budget" name="budget" data-name="budget"
                 value={formData.budget} onChange={e => setFormData({ ...formData, budget: e.target.value })}
                 className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer"
               >
@@ -494,7 +505,7 @@ export default function ContactCTA({
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-source" className="text-[11px] font-semibold text-white/90">How did you hear about us?</label>
               <select
-                id="booking-source" name="how_did_you_hear"
+                id="booking-source" name="how_did_you_hear" data-name="how_did_you_hear"
                 value={formData.howDidYouHear} onChange={e => setFormData({ ...formData, howDidYouHear: e.target.value })}
                 className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer"
               >
@@ -510,7 +521,7 @@ export default function ContactCTA({
           <div className="flex flex-col gap-1">
             <label htmlFor="booking-message" className="text-[11px] font-semibold text-white/90">Project Details / Message</label>
             <textarea
-              id="booking-message" name="message"
+              id="booking-message" name="message" data-name="message"
               rows={2}
               value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })}
               placeholder="Tell us briefly about your goals..."
@@ -547,6 +558,7 @@ export default function ContactCTA({
 
           <button
             type="submit"
+            data-submission-type="submit"
             disabled={isSubmitting}
             className="mt-1 w-full bg-white text-black hover:bg-[#e5e5e5] rounded-xl py-3.5 font-bold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer border-none"
           >

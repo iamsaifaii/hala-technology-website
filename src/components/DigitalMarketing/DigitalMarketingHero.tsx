@@ -78,12 +78,19 @@ function DigitalMarketingHeroComponent() {
 
           {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}
           <form
+            id="digital-marketing-hero-form"
+            name="digital-marketing-hero-form"
+            data-form-name="Digital Marketing Hero Form"
+            data-formid="digital-marketing-hero-form"
             onSubmit={handleEmailSubmit}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
           >
+            <label htmlFor="digital-marketing-hero-email" className="sr-only">Work Email</label>
             <input
+              id="digital-marketing-hero-email"
               type="email"
               name="email"
+              data-name="email"
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -92,6 +99,7 @@ function DigitalMarketingHeroComponent() {
             />
             <button
               type="submit"
+              data-submission-type="submit"
               className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.97] text-white font-bold text-[14px] px-5 py-3.5 rounded-xl transition-all duration-200 whitespace-nowrap shadow-lg shadow-[#007FFF]/30"
             >
               Request a Call
