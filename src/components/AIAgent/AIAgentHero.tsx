@@ -76,6 +76,8 @@ export default function AIAgentHero() {
           name="ai-agent-hero-form"
           data-form-name="AI Agent Hero Form"
           data-formid="ai-agent-hero-form"
+          data-title="AI Agent Hero Form"
+          aria-label="AI Agent Hero Form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'ai-agent-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >

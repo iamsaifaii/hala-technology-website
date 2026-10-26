@@ -139,15 +139,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ConsentGatedScripts />
 
         {/*
-          GoHighLevel / LeadConnector External Tracking — loaded for every
-          visitor so all native <form> submissions reach the CRM. It reads
-          fields by their `name` attribute, so every form input must have one.
+          GoHighLevel / LeadConnector External Tracking — loaded globally before </body>.
+          Rendered without async so React keeps it at the end of <body> as required
+          by HighLevel for complete DOM availability and form capture.
         */}
         <script
           src="https://link.msgsndr.com/js/external-tracking.js"
           data-tracking-id="tk_36f0e8fca7294e6db129686edff0422f"
-          async
-        />
+        ></script>
       </body>
     </html>
   );

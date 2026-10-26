@@ -74,6 +74,8 @@ export default function SEOHero() {
           name="seo-hero-form"
           data-form-name="SEO Hero Form"
           data-formid="seo-hero-form"
+          data-title="SEO Hero Form"
+          aria-label="SEO Hero Form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'seo-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >

@@ -74,6 +74,8 @@ export default function PPCHero() {
           name="ppc-hero-form"
           data-form-name="PPC Hero Form"
           data-formid="ppc-hero-form"
+          data-title="PPC Hero Form"
+          aria-label="PPC Hero Form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'ppc-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >

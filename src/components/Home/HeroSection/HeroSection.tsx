@@ -70,6 +70,8 @@ function HeroSectionComponent() {
             name="home-hero-form"
             data-form-name="Home Hero Form"
             data-formid="home-hero-form"
+            data-title="Home Hero Form"
+            aria-label="Home Hero Form"
             onSubmit={handleEmailSubmit}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-6 mb-12 sm:mb-16 md:mb-20"
           >

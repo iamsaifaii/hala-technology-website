@@ -76,6 +76,8 @@ export default function GraphicDesignHero() {
             name="graphic-design-hero-form"
             data-form-name="Graphic Design Hero Form"
             data-formid="graphic-design-hero-form"
+            data-title="Graphic Design Hero Form"
+            aria-label="Graphic Design Hero Form"
             onSubmit={(e) => { e.preventDefault(); captureLead(email, 'graphic-design-hero'); openModal(); }}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
           >

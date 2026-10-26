@@ -82,6 +82,8 @@ function DigitalMarketingHeroComponent() {
             name="digital-marketing-hero-form"
             data-form-name="Digital Marketing Hero Form"
             data-formid="digital-marketing-hero-form"
+            data-title="Digital Marketing Hero Form"
+            aria-label="Digital Marketing Hero Form"
             onSubmit={handleEmailSubmit}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
           >

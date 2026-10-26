@@ -77,6 +77,8 @@ export default function ContentCreation() {
             name="content-creation-hero-form"
             data-form-name="Content Creation Hero Form"
             data-formid="content-creation-hero-form"
+            data-title="Content Creation Hero Form"
+            aria-label="Content Creation Hero Form"
             onSubmit={(e) => { e.preventDefault(); captureLead(email, 'content-creation-hero'); openModal(); }}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
           >

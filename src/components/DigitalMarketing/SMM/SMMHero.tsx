@@ -74,6 +74,8 @@ export default function SMMHero() {
           name="smm-hero-form"
           data-form-name="SMM Hero Form"
           data-formid="smm-hero-form"
+          data-title="SMM Hero Form"
+          aria-label="SMM Hero Form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'smm-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >

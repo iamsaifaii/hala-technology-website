@@ -81,6 +81,8 @@ export default function BrandingHeroSection() {
             name="branding-hero-form"
             data-form-name="Branding Hero Form"
             data-formid="branding-hero-form"
+            data-title="Branding Hero Form"
+            aria-label="Branding Hero Form"
             onSubmit={(e) => { e.preventDefault(); captureLead(email, 'branding-hero'); openModal(); }}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mb-8 sm:mb-12"
           >

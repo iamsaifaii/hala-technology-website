@@ -74,6 +74,8 @@ export default function WhatsAppHero() {
           name="whatsapp-hero-form"
           data-form-name="WhatsApp Hero Form"
           data-formid="whatsapp-hero-form"
+          data-title="WhatsApp Hero Form"
+          aria-label="WhatsApp Hero Form"
           onSubmit={(e) => { e.preventDefault(); captureLead(email, 'whatsapp-hero'); openModal(); }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-[460px] mt-8 mb-10 sm:mb-12"
         >
