@@ -239,6 +239,8 @@ export async function POST(request: Request) {
 
     const name          = sanitize(body.name,          100);
     const email         = sanitize(body.email,         150);
+    const phone         = sanitize(body.phone,          50);
+    const service       = sanitize(body.service,       100);
     const jobTitle      = sanitize(body.jobTitle,      100);
     const country       = sanitize(body.country,       100);
     const budget        = sanitize(body.budget,         50);
@@ -249,15 +251,15 @@ export async function POST(request: Request) {
     const captchaToken  = typeof body.captchaToken === 'string' ? body.captchaToken : '';
 
     // 5. Required-field validation
-    if (!name || !email || !date || !time) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    if (!name || !email) {
+      return NextResponse.json({ error: 'Please provide both your name and email address.' }, { status: 400 });
     }
 
     if (!isValidEmail(email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
 
-    if (!isValidBookingDate(date)) {
+    if (date && !isValidBookingDate(date)) {
       return NextResponse.json(
         { error: 'Please choose a valid booking date.' },
         { status: 400 },
@@ -274,7 +276,7 @@ export async function POST(request: Request) {
       ),
     ];
 
-    const safeBudget        = ALLOWED_BUDGETS.includes(budget)        ? budget        : '';
+    const safeBudget        = ALLOWED_BUDGETS.includes(budget)        ? budget        : budget;
     const safeHowDidYouHear = ALLOWED_SOURCES.includes(howDidYouHear) ? howDidYouHear : '';
 
     // 7. reCAPTCHA — fail closed.
@@ -308,35 +310,33 @@ export async function POST(request: Request) {
     // 8. Build safe email HTML with HTML entity escaping
     const escapedName          = escapeHtml(name);
     const escapedEmail         = escapeHtml(email);
+    const escapedPhone         = escapeHtml(phone);
+    const escapedService       = escapeHtml(service || (services.length ? services.join(', ') : 'Strategic Consultation'));
     const escapedJobTitle      = escapeHtml(jobTitle);
     const escapedCountry       = escapeHtml(country);
-    const escapedDate          = escapeHtml(date);
-    const escapedTime          = escapeHtml(time);
+    const escapedDate          = escapeHtml(date || 'Consultation Request');
+    const escapedTime          = escapeHtml(time || 'Direct Inquiry');
     const escapedBudget        = escapeHtml(safeBudget);
     const escapedHowDidYouHear = escapeHtml(safeHowDidYouHear);
     const escapedMessage       = escapeHtml(message);
 
     const htmlContent = `
       <div style="font-family: sans-serif; padding: 20px; max-width: 640px;">
-        <h2 style="color: #111; border-bottom: 2px solid #eee; padding-bottom: 8px;">New Booking Request</h2>
+        <h2 style="color: #111; border-bottom: 2px solid #eee; padding-bottom: 8px;">New Consultation Request</h2>
         <table style="width: 100%; border-collapse: collapse;">
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee; width: 35%;"><strong>Name:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedName}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedEmail}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Job Title:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedJobTitle}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Country:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedCountry}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Date:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedDate}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Time:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedTime}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Budget:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedBudget}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Source:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedHowDidYouHear}</td></tr>
+          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="mailto:${escapedEmail}">${escapedEmail}</a></td></tr>
+          ${escapedPhone ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Phone:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="tel:${escapedPhone}">${escapedPhone}</a></td></tr>` : ''}
+          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Service:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>${escapedService}</strong></td></tr>
+          ${escapedBudget ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Budget:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedBudget}</td></tr>` : ''}
+          ${date ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Preferred Date/Time:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedDate} at ${escapedTime}</td></tr>` : ''}
+          ${escapedCountry ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Country:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapedCountry}</td></tr>` : ''}
         </table>
 
-        <h3 style="margin-top: 20px; color: #111;">Services Interested In:</h3>
-        <ul style="margin: 0; padding-left: 20px;">
-          ${services.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
-        </ul>
-
-        <h3 style="color: #111;">Message / Topic:</h3>
-        <p style="background: #f9f9f9; padding: 15px; border-radius: 8px; white-space: pre-wrap;">${escapedMessage}</p>
+        ${escapedMessage ? `
+          <h3 style="margin-top: 20px; color: #111;">Project Details / Message:</h3>
+          <p style="background: #f9f9f9; padding: 15px; border-radius: 8px; white-space: pre-wrap;">${escapedMessage}</p>
+        ` : ''}
       </div>
     `;
 
@@ -346,7 +346,7 @@ export async function POST(request: Request) {
         from: 'Hala Booking <Contact@halatechnology.ae>',
         to: ['Contact@halatechnology.ae'],
         replyTo: email, // reply goes straight to the lead
-        subject: `New Booking: ${name} — ${date} at ${time}`,
+        subject: `New Consultation: ${name} — ${service || 'Strategic Inquiry'}${date ? ` (${date})` : ''}`,
         html: htmlContent,
       });
 

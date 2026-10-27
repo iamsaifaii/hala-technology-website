@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, ChevronRight, ArrowLeft, Check, Calendar as CalendarIcon, Clock, Loader2, Sparkles, X } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowRight, Check, Loader2, Sparkles, X, ShieldCheck } from 'lucide-react';
 import ReCAPTCHA from 'react-google-recaptcha';
 
-// Reusable SVG for the Smiley Face (Pure Black & White)
-const SmileyFace = ({ className, eyeColor = "#000" }: { className?: string, eyeColor?: string }) => (
+// Reusable SVG for the Smiley Face (Pure Black & White branding)
+const SmileyFace = ({ className, eyeColor = '#000' }: { className?: string; eyeColor?: string }) => (
   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={`w-full h-full ${className}`}>
     <path d="M30 40 C30 35 38 35 38 40" stroke={eyeColor} strokeWidth="6" strokeLinecap="round" />
     <path d="M62 40 C62 35 70 35 70 40" stroke={eyeColor} strokeWidth="6" strokeLinecap="round" />
@@ -22,7 +21,6 @@ const playSuccessSound = () => {
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
 
-    // First high chime tone (E5 - 659.25Hz)
     const osc1 = ctx.createOscillator();
     const gain1 = ctx.createGain();
     osc1.type = 'sine';
@@ -34,7 +32,6 @@ const playSuccessSound = () => {
     osc1.start(ctx.currentTime);
     osc1.stop(ctx.currentTime + 0.3);
 
-    // Second higher chime tone (B5 - 987.77Hz)
     const osc2 = ctx.createOscillator();
     const gain2 = ctx.createGain();
     osc2.type = 'sine';
@@ -45,33 +42,28 @@ const playSuccessSound = () => {
     gain2.connect(ctx.destination);
     osc2.start(ctx.currentTime + 0.1);
     osc2.stop(ctx.currentTime + 0.5);
-  } catch (e) {
-    // Autoplay restrictions fallback
+  } catch {
+    // Audio autoplay restrictions fallback
   }
 };
 
-const baseTimeSlots = [9, 10.5, 11.25, 13, 14.5, 16.25];
-const getTimeSlotString = (time: number, format: '12h' | '24h') => {
-  const hours = Math.floor(time);
-  const minutes = Math.round((time - hours) * 60);
-  const minsStr = minutes === 0 ? '00' : minutes.toString().padStart(2, '0');
+const SERVICE_OPTIONS = [
+  'Digital Marketing & SEO',
+  'Google & Social Media Ads (PPC)',
+  'Social Media Management (SMM)',
+  'Web App & Website Development',
+  'Brand Strategy & Corporate Identity',
+  'Video Editing & Content Creation',
+  'AI Agents & Automation',
+  'WhatsApp Marketing Automation',
+  'Other Strategic Consultation',
+];
 
-  if (format === '24h') {
-    return `${hours.toString().padStart(2, '0')}:${minsStr}`;
-  } else {
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    const hours12 = hours % 12 || 12;
-    return `${hours12.toString().padStart(2, '0')}:${minsStr} ${ampm}`;
-  }
-};
-
-const availableServices = [
-  'Brand Strategy',
-  'Marketing',
-  'SEO Optimization',
-  'Web App Development',
-  'CRM',
-  'Marketing Automation'
+const BUDGET_OPTIONS = [
+  '< 3,500 AED',
+  '3,500 AED - 18,000 AED',
+  '18,000 AED - 35,000 AED',
+  '> 35,000 AED',
 ];
 
 export default function ContactCTA({
@@ -81,100 +73,52 @@ export default function ContactCTA({
 }: {
   contained?: boolean;
   formOnly?: boolean;
-  /**
-   * Email already typed into a page's hero capture field. The hero forms only
-   * open this modal; without this the visitor had to retype the address they
-   * had just entered, which is a needless drop-off point.
-   */
   initialEmail?: string;
 }) {
   const router = useRouter();
-  const [step, setStep] = useState<'calendar' | 'form'>('calendar');
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
 
-  // Freeze background scrolling when rendered as a modal (formOnly)
-  useEffect(() => {
-    if (formOnly) {
-      // Pause Lenis properly by stopping it from listening, or just lock body.
-      // We will just lock body, but NOT html to allow zoom panning.
-      const originalBodyOverflow = document.body.style.overflow;
-      document.body.style.setProperty('overflow', 'hidden', 'important');
-
-      // We don't call lenis.stop() because it might leave preventDefault active on wheel events,
-      // which breaks touchpad scrolling on nested elements. We use data-lenis-prevent instead.
-
-      return () => {
-        document.body.style.overflow = originalBodyOverflow;
-      };
-    }
-  }, [formOnly]);
-
-  // Calendar State
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const [timeFormat, setTimeFormat] = useState<'12h' | '24h'>('12h');
-
-  // Form State
   const [formData, setFormData] = useState({
     name: '',
     email: initialEmail,
-    jobTitle: '',
-    country: '',
-    services: [] as string[],
+    phone: '',
+    service: SERVICE_OPTIONS[0],
     budget: '',
-    howDidYouHear: '',
-    message: ''
+    message: '',
   });
+
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
+  // Sync initialEmail if supplied from parent hero form
   useEffect(() => {
     if (initialEmail) {
       setFormData(prev => ({ ...prev, email: initialEmail }));
     }
   }, [initialEmail]);
 
-  // Calendar Helpers
-  const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
-  const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
+  // Lock body scroll when rendered inside an interactive popup modal
+  useEffect(() => {
+    if (formOnly) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.setProperty('overflow', 'hidden', 'important');
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [formOnly]);
 
-  const handlePrevMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1));
-  };
-  const handleNextMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1));
-  };
-
-  const handleTimeSelect = useCallback((timeStr: string) => {
-    if (!selectedDate) return;
-    setSelectedTime(timeStr);
-    setStep('form');
-  }, [selectedDate]);
-
-  const handleBack = useCallback(() => {
-    setStep('calendar');
-    setSelectedTime(null);
-    setErrorMsg('');
-  }, []);
-
-  const handleServiceToggle = (service: string) => {
-    setFormData(prev => ({
-      ...prev,
-      services: prev.services.includes(service)
-        ? prev.services.filter(s => s !== service)
-        : [...prev.services, service]
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (!captchaToken) {
-      setErrorMsg('Please complete the reCAPTCHA verification');
+      setErrorMsg('Please verify you are human by checking the reCAPTCHA box.');
       return;
     }
+
     setErrorMsg('');
     setIsSubmitting(true);
 
@@ -183,20 +127,26 @@ export default function ContactCTA({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...formData,
-          date: selectedDate?.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }),
-          time: selectedTime,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          service: formData.service,
+          budget: formData.budget,
+          message: formData.message.trim(),
           captchaToken,
-          pageUrl: typeof window !== 'undefined' ? window.location.href : ''
-        })
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        }),
       });
+
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to submit booking request');
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to submit consultation request');
+      }
 
       playSuccessSound();
-      router.push('/thank-you');
+      setShowSuccessModal(true);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Something went wrong. Please try again or contact us directly.');
+      setErrorMsg(err.message || 'Something went wrong. Please try again or reach out to Contact@halatechnology.ae');
       if (recaptchaRef.current) recaptchaRef.current.reset();
       setCaptchaToken(null);
     } finally {
@@ -206,394 +156,248 @@ export default function ContactCTA({
 
   const handleResetForm = () => {
     setShowSuccessModal(false);
-    setStep('calendar');
-    setSelectedDate(null);
-    setSelectedTime(null);
-    setFormData({ name: '', email: initialEmail, jobTitle: '', country: '', services: [], budget: '', howDidYouHear: '', message: '' });
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      service: SERVICE_OPTIONS[0],
+      budget: '',
+      message: '',
+    });
     setCaptchaToken(null);
+    if (recaptchaRef.current) recaptchaRef.current.reset();
+    if (formOnly) {
+      router.push('/thank-you');
+    }
   };
 
-  const getDayOfWeek = useCallback((date: Date) => {
-    return date.toLocaleDateString('en-US', { weekday: 'short' });
-  }, []);
-
-  const bookingCard = (
-    <div data-lenis-prevent="true" className="bg-[#111111] rounded-[20px] sm:rounded-[24px] border border-[#222222] p-4 sm:p-7 w-full max-w-[460px] min-h-[500px] sm:min-h-[520px] mx-auto relative flex flex-col justify-between transition-all duration-300">
-      {/* Top Step Progress Indicator */}
-      <div className="flex items-center justify-between border-b border-[#222222] pb-4 mb-4">
-        <div className="flex items-center gap-2">
-          <span className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${step === 'calendar' ? 'bg-white text-black' : 'bg-[#222222] text-white/50'}`}>
-            1
-          </span>
-          <span className={`text-xs font-semibold ${step === 'calendar' ? 'text-white' : 'text-white/40'}`}>Date &amp; Time</span>
-          <span className="text-white/20 text-xs">/</span>
-          <span className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${step === 'form' ? 'bg-white text-black' : 'bg-[#222222] text-white/50'}`}>
-            2
-          </span>
-          <span className={`text-xs font-semibold ${step === 'form' ? 'text-white' : 'text-white/40'}`}>Your Details</span>
+  // The actual Form Card (used standalone in modal or embedded in landing section)
+  const formCard = (
+    <div className="w-full max-w-[500px] bg-[#141414] border border-[#262626] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl relative">
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FFF]/10 border border-[#007FFF]/30 text-[#007FFF] text-[11px] font-semibold tracking-wide uppercase mb-2">
+          <Sparkles className="w-3.5 h-3.5" />
+          Free 15-Min Strategy Session
         </div>
-
-        {step === 'form' && (
-          <button
-            type="button"
-            onClick={handleBack}
-            className="flex items-center gap-1 text-white hover:text-white/80 transition-colors text-xs font-semibold px-3 py-1 rounded-lg bg-[#181818] border border-[#262626] cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back
-          </button>
-        )}
+        <h3 className="font-jakarta text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Request a Consultation
+        </h3>
+        <p className="text-white/60 text-xs sm:text-sm mt-1 leading-relaxed">
+          Tell us about your brand goals. Our experts will analyze your market and respond within 24 hours.
+        </p>
       </div>
 
-      {/* STEP 1: Calendar & Time Slots */}
-      <div className={`flex flex-col flex-1 duration-300 ${step === 'calendar' ? 'block animate-in fade-in slide-in-from-left-4' : 'hidden'}`}>
-        {/* Calendar Header */}
-        <div className="flex items-center justify-between mb-5 px-1">
-          <div className="flex items-center gap-2">
-            <CalendarIcon className="w-4.5 h-4.5 text-white" />
-            <h3 className="font-jakarta text-[17px] font-bold text-white">
-              {currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-            </h3>
-          </div>
-          <div className="flex items-center gap-1 bg-[#181818] p-1 rounded-xl border border-[#262626] text-white">
-            <button
-              type="button"
-              onClick={handlePrevMonth}
-              aria-label="Previous Month"
-              className="p-1.5 rounded-lg hover:bg-[#222222] text-white transition-colors cursor-pointer border-none"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNextMonth}
-              aria-label="Next Month"
-              className="p-1.5 rounded-lg hover:bg-[#222222] text-white transition-colors cursor-pointer border-none"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+      <form
+        id="contact-form"
+        name="contact-form"
+        data-form-name="Consultation Request Form"
+        data-formid="contact-form"
+        data-title="Consultation Request Form"
+        aria-label="Consultation Request Form"
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-3.5"
+      >
+        {/* Full Name */}
+        <div className="flex flex-col gap-1">
+          <label htmlFor="contact-name" className="text-xs font-semibold text-white/90">
+            Full Name <span className="text-[#007FFF]">*</span>
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            placeholder="e.g. Saif Al-Mansoor"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
+          />
         </div>
 
-        {/* Days of Week Header */}
-        <div className="grid grid-cols-7 gap-1 mb-2 text-center">
-          {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(day => (
-            <span key={day} className="text-[10px] font-bold tracking-wider text-white/50 py-1">
-              {day}
-            </span>
-          ))}
-        </div>
-
-        {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-1.5 text-center text-[13px] font-medium mb-5">
-          {Array.from({ length: firstDayOfMonth }).map((_, i) => (
-            <div key={`empty-${i}`} className="h-9"></div>
-          ))}
-
-          {Array.from({ length: daysInMonth }).map((_, i) => {
-            const day = i + 1;
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            const dateObj = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-            dateObj.setHours(0, 0, 0, 0);
-
-            const isPast = dateObj.getTime() < today.getTime();
-            const isSelected = selectedDate ? selectedDate.toDateString() === dateObj.toDateString() : false;
-
-            return (
-              <button
-                key={day}
-                type="button"
-                onClick={() => {
-                  if (!isPast) {
-                    setSelectedDate(dateObj);
-                  }
-                }}
-                disabled={isPast}
-                className={`h-9 w-full flex items-center justify-center rounded-xl transition-colors text-sm font-semibold select-none border ${
-                  isPast
-                    ? 'text-[#444444] cursor-not-allowed border-transparent bg-transparent'
-                    : isSelected
-                    ? 'bg-white text-black font-bold border-white cursor-pointer'
-                    : 'bg-[#181818] text-white border-[#262626] hover:bg-[#222222] hover:border-white/50 cursor-pointer'
-                }`}
-              >
-                {day}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Time Slots Section */}
-        {selectedDate ? (
-          <div className="border-t border-[#222222] pt-4 mt-auto animate-in fade-in slide-in-from-bottom-3 duration-300">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-white" />
-                <span className="text-[13px] font-bold text-white">
-                  {getDayOfWeek(selectedDate)}, {selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                </span>
-              </div>
-
-              {/* 12h / 24h Toggle */}
-              <div className="flex items-center bg-[#141414] border border-[#262626] rounded-full p-0.5 text-[11px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setTimeFormat('12h')}
-                  className={`px-3 py-1 rounded-full transition-colors border-none cursor-pointer ${timeFormat === '12h' ? 'bg-white text-black font-bold' : 'text-white/60 hover:text-white bg-transparent'}`}
-                >
-                  12h
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTimeFormat('24h')}
-                  className={`px-3 py-1 rounded-full transition-colors border-none cursor-pointer ${timeFormat === '24h' ? 'bg-white text-black font-bold' : 'text-white/60 hover:text-white bg-transparent'}`}
-                >
-                  24h
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {baseTimeSlots.map(time => {
-                const timeStr = getTimeSlotString(time, timeFormat);
-                return (
-                  <button
-                    key={time}
-                    type="button"
-                    onClick={() => handleTimeSelect(timeStr)}
-                    className="w-full py-2.5 border border-[#262626] rounded-xl text-[12px] font-semibold text-white bg-[#181818] hover:bg-white hover:border-white hover:text-black transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                  >
-                    {timeStr}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ) : (
-          <div className="border-t border-[#222222] pt-4 mt-auto text-center py-4 bg-[#141414] rounded-xl border border-dashed border-[#262626]">
-            <p className="text-white/50 text-xs font-medium">Select an available date to view time slots</p>
-          </div>
-        )}
-      </div>
-
-      {/* STEP 2: Customer Details Form */}
-      <div className={`flex flex-col h-full duration-300 ${step === 'form' ? 'block animate-in fade-in slide-in-from-right-4' : 'hidden'}`}>
-        <div className="mb-4 bg-[#181818] border border-[#262626] rounded-xl p-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CalendarIcon className="w-4 h-4 text-white" />
-            <div>
-              <p className="text-[11px] text-white/50 font-medium">Selected Time Slot</p>
-              <p className="text-xs font-bold text-white">
-                {selectedDate && getDayOfWeek(selectedDate)}, {selectedDate?.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at {selectedTime}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleBack}
-            className="text-xs text-white hover:underline font-semibold bg-transparent border-none cursor-pointer"
-          >
-            Change
-          </button>
-        </div>
-
-        <form
-          id="booking-form"
-          name="booking-form"
-          data-form-name="Booking Form"
-          data-formid="booking-form"
-          data-title="Booking Form"
-          aria-label="Booking Form"
-          data-lenis-prevent="true"
-          className="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1 custom-scrollbar"
-          onSubmit={handleSubmit}
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-name" className="text-[11px] font-semibold text-white/90">Full Name *</label>
-              <input
-                id="booking-name" name="name" data-name="name" autoComplete="name"
-                type="text" required
-                value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })}
-                placeholder="John Doe"
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors placeholder:text-white/30"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-email" className="text-[11px] font-semibold text-white/90">Work Email *</label>
-              <input
-                id="booking-email" name="email" data-name="email" autoComplete="email"
-                type="email" required
-                value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })}
-                placeholder="john@company.com"
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors placeholder:text-white/30"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-job-title" className="text-[11px] font-semibold text-white/90">Job Title</label>
-              <input
-                id="booking-job-title" name="job_title" data-name="job_title" autoComplete="organization-title"
-                type="text"
-                value={formData.jobTitle} onChange={e => setFormData({ ...formData, jobTitle: e.target.value })}
-                placeholder="Marketing Director"
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors placeholder:text-white/30"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-country" className="text-[11px] font-semibold text-white/90">Country</label>
-              <input
-                id="booking-country" name="country" data-name="country" autoComplete="country-name"
-                type="text"
-                value={formData.country} onChange={e => setFormData({ ...formData, country: e.target.value })}
-                placeholder="United Arab Emirates"
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors placeholder:text-white/30"
-              />
-            </div>
-          </div>
-
-          {/* Service Selection Toggle Pills */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-semibold text-white/90">Services Needed</label>
-            <div className="flex flex-wrap gap-1.5">
-              {availableServices.map(service => {
-                const isSelected = formData.services.includes(service);
-                return (
-                  <button
-                    key={service}
-                    type="button"
-                    onClick={() => handleServiceToggle(service)}
-                    className={`text-[11px] font-semibold px-3 py-1.5 rounded-full transition-colors cursor-pointer border ${
-                      isSelected
-                        ? 'bg-white text-black font-bold border-white'
-                        : 'bg-[#181818] text-white/70 border-[#262626] hover:border-white/40 hover:text-white'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-3 h-3 inline mr-1 -mt-0.5 text-black stroke-[3]" />}
-                    {service}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-budget" className="text-[11px] font-semibold text-white/90">Est. Monthly Budget (AED)</label>
-              <select
-                id="booking-budget" name="budget" data-name="budget"
-                value={formData.budget} onChange={e => setFormData({ ...formData, budget: e.target.value })}
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer"
-              >
-                <option value="" className="bg-[#111111] text-white/50">Select budget</option>
-                <option value="< 3,500 AED" className="bg-[#111111]">Less than 3,500 AED</option>
-                <option value="3,500 AED - 18,000 AED" className="bg-[#111111]">3,500 AED - 18,000 AED</option>
-                <option value="18,000 AED - 35,000 AED" className="bg-[#111111]">18,000 AED - 35,000 AED</option>
-                <option value="> 35,000 AED" className="bg-[#111111]">More than 35,000 AED</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="booking-source" className="text-[11px] font-semibold text-white/90">How did you hear about us?</label>
-              <select
-                id="booking-source" name="how_did_you_hear" data-name="how_did_you_hear"
-                value={formData.howDidYouHear} onChange={e => setFormData({ ...formData, howDidYouHear: e.target.value })}
-                className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer"
-              >
-                <option value="" className="bg-[#111111] text-white/50">Select source</option>
-                <option value="Google Search" className="bg-[#111111]">Google Search</option>
-                <option value="Social Media" className="bg-[#111111]">Social Media</option>
-                <option value="Referral" className="bg-[#111111]">Referral</option>
-                <option value="Other" className="bg-[#111111]">Other</option>
-              </select>
-            </div>
+        {/* Work Email & Phone Number Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="contact-email" className="text-xs font-semibold text-white/90">
+              Work Email <span className="text-[#007FFF]">*</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@company.com"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
+            />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="booking-message" className="text-[11px] font-semibold text-white/90">Project Details / Message</label>
-            <textarea
-              id="booking-message" name="message" data-name="message"
-              rows={2}
-              value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })}
-              placeholder="Tell us briefly about your goals..."
-              className="w-full bg-[#181818] border border-[#262626] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-white focus:outline-none transition-colors placeholder:text-white/30 resize-none"
-            ></textarea>
+            <label htmlFor="contact-phone" className="text-xs font-semibold text-white/90">
+              Phone / WhatsApp <span className="text-[#007FFF]">*</span>
+            </label>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              required
+              autoComplete="tel"
+              placeholder="+971 50 123 4567"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
+            />
           </div>
+        </div>
 
-          {/* reCAPTCHA - Scaled for 100% Mobile Visibility */}
-          <div className="my-1.5 flex justify-center items-center w-full min-h-[78px] overflow-hidden">
-            <div className="transform scale-[0.82] xs:scale-[0.9] sm:scale-100 origin-center flex justify-center items-center max-w-full">
-              <ReCAPTCHA
-                ref={recaptchaRef}
-                sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ''}
-                onChange={(token) => {
-                  setCaptchaToken(token);
-                  setErrorMsg('');
-                }}
-                onExpired={() => {
-                  setCaptchaToken(null);
-                  setErrorMsg('reCAPTCHA expired. Please check the box again.');
-                }}
-                onError={() => {
-                  setCaptchaToken(null);
-                  setErrorMsg('reCAPTCHA network error. Please try again.');
-                }}
-                theme="dark"
-              />
-            </div>
-          </div>
-
-          {errorMsg && (
-            <p className="text-white bg-[#181818] border border-white/20 text-[12px] text-center font-medium py-2 px-3 rounded-lg animate-in fade-in">{errorMsg}</p>
-          )}
-
-          <button
-            type="submit"
-            data-submission-type="submit"
-            disabled={isSubmitting}
-            className="mt-1 w-full bg-white text-black hover:bg-[#e5e5e5] rounded-xl py-3.5 font-bold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer border-none"
+        {/* Service Interested In */}
+        <div className="flex flex-col gap-1">
+          <label htmlFor="contact-service" className="text-xs font-semibold text-white/90">
+            Service Interested In <span className="text-[#007FFF]">*</span>
+          </label>
+          <select
+            id="contact-service"
+            name="service"
+            required
+            value={formData.service}
+            onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin text-black" /> Confirming...
-              </>
-            ) : (
-              'Confirm Booking'
-            )}
-          </button>
-        </form>
-      </div>
+            {SERVICE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt} className="bg-[#1C1C1C] text-white">
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Estimated Budget */}
+        <div className="flex flex-col gap-1">
+          <label htmlFor="contact-budget" className="text-xs font-semibold text-white/90">
+            Estimated Budget
+          </label>
+          <select
+            id="contact-budget"
+            name="budget"
+            value={formData.budget}
+            onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
+          >
+            <option value="" className="bg-[#1C1C1C] text-white/50">
+              Select an estimated budget (optional)
+            </option>
+            {BUDGET_OPTIONS.map((b) => (
+              <option key={b} value={b} className="bg-[#1C1C1C] text-white">
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Message / Brief */}
+        <div className="flex flex-col gap-1">
+          <label htmlFor="contact-message" className="text-xs font-semibold text-white/90">
+            Project Brief / Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={2}
+            placeholder="Tell us about your objectives, current challenges, or timeline..."
+            value={formData.message}
+            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30 resize-none"
+          />
+        </div>
+
+        {/* Google reCAPTCHA v2 */}
+        <div className="pt-1 flex flex-col items-center sm:items-start">
+          <div className="transform scale-[0.88] sm:scale-100 origin-center sm:origin-left">
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={recaptchaSiteKey}
+              onChange={(token) => {
+                setCaptchaToken(token);
+                setErrorMsg('');
+              }}
+              onExpired={() => {
+                setCaptchaToken(null);
+                setErrorMsg('reCAPTCHA expired. Please check the box again.');
+              }}
+              onError={() => {
+                setCaptchaToken(null);
+                setErrorMsg('reCAPTCHA network error. Please try again.');
+              }}
+              theme="dark"
+            />
+          </div>
+        </div>
+
+        {/* Error notification */}
+        {errorMsg && (
+          <p className="text-red-400 bg-red-950/40 border border-red-800/50 text-[12px] text-center font-medium py-2 px-3 rounded-lg animate-in fade-in">
+            {errorMsg}
+          </p>
+        )}
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          data-submission-type="submit"
+          disabled={isSubmitting}
+          className="mt-1 w-full bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.98] text-white font-bold text-sm py-3.5 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#007FFF]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin text-white" />
+              <span>Transmitting Request...</span>
+            </>
+          ) : (
+            <>
+              <span>Request Free Consultation</span>
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            </>
+          )}
+        </button>
+
+        <p className="text-white/40 text-[11px] text-center flex items-center justify-center gap-1.5 pt-1">
+          <ShieldCheck className="w-3.5 h-3.5 text-white/50" />
+          <span>Your information is protected under strict confidentiality.</span>
+        </p>
+      </form>
     </div>
   );
 
+  // If used inside Hero modal popup
   if (formOnly) {
     return (
       <>
-        {bookingCard}
+        {formCard}
 
-        {/* SUCCESS POP-UP MODAL */}
+        {/* Success Modal */}
         {showSuccessModal && (
-          <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-            <div className="bg-[#111111] border border-[#333333] rounded-3xl p-6 sm:p-8 max-w-[420px] w-full text-center flex flex-col items-center relative animate-in zoom-in-95 duration-200">
+          <div className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div className="bg-[#141414] border border-[#2D2D2D] rounded-3xl p-6 sm:p-8 max-w-[420px] w-full text-center flex flex-col items-center relative animate-in zoom-in-95 duration-200 shadow-2xl">
               <button
                 type="button"
                 onClick={handleResetForm}
                 className="absolute top-4 right-4 text-white/50 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors border-none cursor-pointer"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center mb-5 border border-white">
-                <Check className="w-8 h-8 text-black stroke-[3]" />
+
+              <div className="w-16 h-16 bg-[#007FFF] text-white rounded-full flex items-center justify-center mb-5 shadow-lg shadow-[#007FFF]/30">
+                <Check className="w-8 h-8 text-white stroke-[3]" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">Booking Confirmed!</h3>
+
+              <h3 className="text-2xl font-bold text-white mb-2">Request Received!</h3>
               <p className="text-white/70 text-xs sm:text-sm max-w-[320px] leading-relaxed mb-6 font-medium">
-                The booking is confirmed. Our team will connect with you shortly.
+                Thank you, {formData.name || 'there'}. Our strategic team has received your inquiry and will reach out to you within 24 hours.
               </p>
+
               <button
                 type="button"
                 onClick={handleResetForm}
@@ -608,73 +412,56 @@ export default function ContactCTA({
     );
   }
 
+  // Full Landing Page CTA Section
   const innerContent = (
-    <div className="max-w-[1150px] w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 sm:gap-12 lg:gap-16 items-center z-10 relative">
-      {/* Left Side: Typography & Brand Identity */}
-      <div className="flex flex-col relative h-full justify-center items-center lg:items-start text-center lg:text-left">
-
-        <div className="flex items-center gap-2 mb-6 sm:mb-8">
-          <Image src="/hala-logo/halalogo.png" alt="Hala Logo" width={80} height={26} style={{ width: 'auto', height: '26px' }} priority className="brightness-0 invert" />
+    <div className="w-full max-w-[1200px] flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
+      {/* Left Column: Playful Brand Hook & Statement */}
+      <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-[500px]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/90 text-xs font-semibold mb-6">
+          <span className="w-2 h-2 rounded-full bg-[#007FFF] animate-pulse" />
+          Dubai &amp; UAE Strategic Partner
         </div>
 
-        <div className="max-w-[520px] z-10 relative px-2 sm:px-0">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-4 sm:mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-white" /> 15-Minute Free Strategy Call
-          </div>
+        <h2 className="font-jakarta font-bold text-[34px] sm:text-[46px] md:text-[54px] lg:text-[60px] leading-[1.08] tracking-tight text-white mb-4">
+          Ready to scale your brand?
+        </h2>
 
-          <h2 className="font-jakarta font-bold text-3xl sm:text-5xl md:text-[58px] leading-[1.08] tracking-tight mb-2 text-white">
-            See if Hala is<br />
-            the right fit for you
-          </h2>
-          <h2 className="font-jakarta text-[34px] sm:text-[48px] md:text-[62px] leading-[1] text-white/90 mb-4 sm:mb-6">
-            (it totally is)
-          </h2>
+        <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-[420px] leading-relaxed font-medium mb-8">
+          Request a consultation with our digital strategists and discover bespoke growth models tailored for your market.
+        </p>
 
-          <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-[360px] leading-relaxed font-medium mx-auto lg:mx-0">
-            Schedule a quick, 15-minute guided walkthrough with our team.
-          </p>
-        </div>
-
-        {/* Smileys Cluster (Pure Flat Black & White - No Shadows) */}
-        <div className="hidden sm:block relative mt-8 lg:mt-14 h-[150px] lg:h-[180px] w-full max-w-[360px] lg:max-w-[450px] scale-90 lg:scale-100 origin-center lg:origin-left select-none pointer-events-none">
-          <div className="absolute bottom-0 left-0 w-24 lg:w-28 h-24 lg:h-28 rounded-full bg-white flex items-center justify-center z-10 border border-[#222]">
-            <SmileyFace className="w-12 lg:w-16 h-12 lg:h-16 -rotate-[15deg]" />
+        {/* Smileys Cluster Branding Element */}
+        <div className="hidden sm:block relative mt-4 h-[140px] w-full max-w-[400px] scale-90 lg:scale-100 origin-center lg:origin-left select-none pointer-events-none">
+          <div className="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-white flex items-center justify-center z-10 border border-[#222]">
+            <SmileyFace className="w-12 h-12 -rotate-[15deg]" />
           </div>
-          <div className="absolute bottom-10 lg:bottom-12 left-12 lg:left-16 w-28 lg:w-32 h-28 lg:h-32 rounded-full bg-[#1A1A1A] flex items-center justify-center z-0 border border-[#333]">
-            <SmileyFace className="w-12 lg:w-16 h-12 lg:h-16 rotate-[10deg]" eyeColor="#FFF" />
+          <div className="absolute bottom-8 left-12 w-24 h-24 rounded-full bg-[#1A1A1A] flex items-center justify-center z-0 border border-[#333]">
+            <SmileyFace className="w-12 h-12 rotate-[10deg]" eyeColor="#FFF" />
           </div>
-          <div className="absolute -bottom-4 lg:-bottom-6 left-20 lg:left-24 w-20 lg:w-24 h-20 lg:h-24 rounded-full bg-[#000000] flex items-center justify-center z-20 border-4 border-[#222]">
-            <SmileyFace className="w-10 lg:w-12 h-10 lg:h-12 rotate-[20deg]" eyeColor="#FFF" />
+          <div className="absolute -bottom-3 left-24 w-20 h-20 rounded-full bg-[#007FFF] flex items-center justify-center z-20 border-2 border-white/40 shadow-lg shadow-[#007FFF]/40">
+            <SmileyFace className="w-10 h-10 rotate-[20deg]" eyeColor="#FFF" />
           </div>
-          <div className="absolute bottom-16 lg:bottom-20 left-28 lg:left-36 w-16 lg:w-20 h-16 lg:h-20 rounded-full bg-white flex items-center justify-center z-30 border border-[#222]">
-            <SmileyFace className="w-8 lg:w-10 h-8 lg:h-10" />
+          <div className="absolute bottom-12 left-32 w-16 h-16 rounded-full bg-white flex items-center justify-center z-30 border border-[#222]">
+            <SmileyFace className="w-8 h-8" />
           </div>
-          <div className="absolute bottom-0 left-36 lg:left-44 w-20 lg:w-24 h-20 lg:h-24 rounded-full bg-[#1A1A1A] flex items-center justify-center z-10 border border-[#333]">
-            <SmileyFace className="w-10 lg:w-12 h-10 lg:h-12 -rotate-[10deg]" eyeColor="#FFF" />
-          </div>
-          <div className="absolute bottom-12 lg:bottom-16 left-44 lg:left-52 w-24 lg:w-28 h-24 lg:h-28 rounded-full bg-[#000000] flex items-center justify-center z-20 border-2 border-[#333]">
-            <SmileyFace className="w-12 lg:w-14 h-12 lg:h-14 rotate-[15deg]" eyeColor="#FFF" />
-          </div>
-          <div className="absolute -bottom-2 left-52 lg:left-60 w-24 lg:w-28 h-24 lg:h-28 rounded-full bg-white flex items-center justify-center z-40 border border-[#222]">
-            <SmileyFace className="w-12 lg:w-14 h-12 lg:h-14 -rotate-[20deg]" />
-          </div>
-          <div className="absolute bottom-0 left-[230px] lg:left-[280px] w-20 lg:w-24 h-20 lg:h-24 rounded-full bg-[#1A1A1A] flex items-center justify-center z-10 border border-[#333]">
-            <SmileyFace className="w-10 lg:w-12 h-10 lg:h-12 rotate-[10deg]" eyeColor="#FFF" />
+          <div className="absolute bottom-0 left-44 w-20 h-20 rounded-full bg-[#1A1A1A] flex items-center justify-center z-10 border border-[#333]">
+            <SmileyFace className="w-10 h-10 -rotate-[10deg]" eyeColor="#FFF" />
           </div>
         </div>
       </div>
 
-      {/* Right Side: Interactive Booking Card */}
-      {bookingCard}
+      {/* Right Column: Form Card */}
+      <div className="w-full flex justify-center lg:justify-end">
+        {formCard}
+      </div>
     </div>
   );
 
   return (
     <>
-      {/* Main Section */}
       {contained ? (
         <section className="bg-white w-full px-3 sm:px-8 md:px-12 lg:px-16 py-8 md:py-16 flex justify-center">
-          <div className="w-full bg-[#000000] text-white rounded-[24px] sm:rounded-[36px] md:rounded-[44px] px-3.5 sm:px-6 md:px-10 py-8 md:py-14 relative overflow-hidden flex justify-center border border-[#222222]">
+          <div className="w-full bg-[#000000] text-white rounded-[24px] sm:rounded-[36px] md:rounded-[44px] px-4 sm:px-8 md:px-12 py-8 md:py-14 relative overflow-hidden flex justify-center border border-[#222222]">
             {innerContent}
           </div>
         </section>
@@ -684,28 +471,26 @@ export default function ContactCTA({
         </section>
       )}
 
-      {/* SUCCESS POP-UP MODAL (FLAT MONOCHROME - NO SHADOWS) */}
+      {/* Landing Page Success Modal */}
       {showSuccessModal && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-[#111111] border border-[#333333] rounded-3xl p-6 sm:p-8 max-w-[420px] w-full text-center flex flex-col items-center relative animate-in zoom-in-95 duration-200">
-
-            {/* Close Button */}
+        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-[#141414] border border-[#2D2D2D] rounded-3xl p-6 sm:p-8 max-w-[420px] w-full text-center flex flex-col items-center relative animate-in zoom-in-95 duration-200 shadow-2xl">
             <button
               type="button"
               onClick={handleResetForm}
               className="absolute top-4 right-4 text-white/50 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors border-none cursor-pointer"
+              aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Checkmark Circle */}
-            <div className="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center mb-5 border border-white">
-              <Check className="w-8 h-8 text-black stroke-[3]" />
+            <div className="w-16 h-16 bg-[#007FFF] text-white rounded-full flex items-center justify-center mb-5 shadow-lg shadow-[#007FFF]/30">
+              <Check className="w-8 h-8 text-white stroke-[3]" />
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">Booking Confirmed!</h3>
+            <h3 className="text-2xl font-bold text-white mb-2">Request Received!</h3>
             <p className="text-white/70 text-xs sm:text-sm max-w-[320px] leading-relaxed mb-6 font-medium">
-              The booking is confirmed. Our team will connect with you shortly.
+              Thank you, {formData.name || 'there'}. Our team has received your inquiry and will reach out to you within 24 hours.
             </p>
 
             <button
