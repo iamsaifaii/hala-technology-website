@@ -237,7 +237,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
     }
 
-    const name          = sanitize(body.name,          100);
+    const name          = sanitize(body.name || `${body.firstName || ''} ${body.lastName || ''}`.trim(), 100);
     const email         = sanitize(body.email,         150);
     const phone         = sanitize(body.phone,          50);
     const service       = sanitize(body.service,       100);

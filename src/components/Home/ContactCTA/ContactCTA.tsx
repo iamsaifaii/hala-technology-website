@@ -2,17 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Check, Loader2, Sparkles, X, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sparkles, X, ShieldCheck, Mail, Copy, CheckCheck } from 'lucide-react';
 import ReCAPTCHA from 'react-google-recaptcha';
-
-// Reusable SVG for the Smiley Face (Pure Black & White branding)
-const SmileyFace = ({ className, eyeColor = '#000' }: { className?: string; eyeColor?: string }) => (
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={`w-full h-full ${className}`}>
-    <path d="M30 40 C30 35 38 35 38 40" stroke={eyeColor} strokeWidth="6" strokeLinecap="round" />
-    <path d="M62 40 C62 35 70 35 70 40" stroke={eyeColor} strokeWidth="6" strokeLinecap="round" />
-    <path d="M25 55 Q50 80 75 55" stroke={eyeColor} strokeWidth="6" strokeLinecap="round" />
-  </svg>
-);
 
 // Synthesize pleasant check chime sound effect via Web Audio API
 const playSuccessSound = () => {
@@ -54,7 +45,7 @@ const SERVICE_OPTIONS = [
   'Web App & Website Development',
   'Brand Strategy & Corporate Identity',
   'Video Editing & Content Creation',
-  'AI Agents & Automation',
+  'AI Agents & Custom Automation',
   'WhatsApp Marketing Automation',
   'Other Strategic Consultation',
 ];
@@ -80,7 +71,8 @@ export default function ContactCTA({
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
 
   const [formData, setFormData] = useState({
-    name: '',
+    firstName: '',
+    lastName: '',
     email: initialEmail,
     phone: '',
     service: SERVICE_OPTIONS[0],
@@ -92,6 +84,7 @@ export default function ContactCTA({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   // Sync initialEmail if supplied from parent hero form
   useEffect(() => {
@@ -111,11 +104,25 @@ export default function ContactCTA({
     }
   }, [formOnly]);
 
+  const handleCopyEmail = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText('Contact@halatechnology.ae');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!captchaToken) {
       setErrorMsg('Please verify you are human by checking the reCAPTCHA box.');
+      return;
+    }
+
+    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+    if (!fullName) {
+      setErrorMsg('Please enter your name.');
       return;
     }
 
@@ -127,7 +134,9 @@ export default function ContactCTA({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name.trim(),
+          name: fullName,
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
           email: formData.email.trim(),
           phone: formData.phone.trim(),
           service: formData.service,
@@ -157,7 +166,8 @@ export default function ContactCTA({
   const handleResetForm = () => {
     setShowSuccessModal(false);
     setFormData({
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       phone: '',
       service: SERVICE_OPTIONS[0],
@@ -171,21 +181,23 @@ export default function ContactCTA({
     }
   };
 
-  // The actual Form Card (used standalone in modal or embedded in landing section)
+  // The Centered Form Card (matches proportion and alignment of the reference)
   const formCard = (
-    <div className="w-full max-w-[500px] bg-[#141414] border border-[#262626] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl relative">
-      <div className="mb-5">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FFF]/10 border border-[#007FFF]/30 text-[#007FFF] text-[11px] font-semibold tracking-wide uppercase mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
-          Free 15-Min Strategy Session
+    <div className="w-full max-w-[580px] bg-[#141414] border border-[#282828] rounded-2xl sm:rounded-3xl p-6 sm:p-9 shadow-2xl relative mx-auto">
+      {formOnly && (
+        <div className="mb-6 text-center">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FFF]/10 border border-[#007FFF]/30 text-[#007FFF] text-[11px] font-semibold tracking-wide uppercase mb-2">
+            <Sparkles className="w-3.5 h-3.5" />
+            Strategic Consultation
+          </div>
+          <h3 className="font-jakarta text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Schedule a Free Consultation
+          </h3>
+          <p className="text-white/60 text-xs sm:text-sm mt-1 leading-relaxed">
+            Fill in your details below and our team will get back to you shortly.
+          </p>
         </div>
-        <h3 className="font-jakarta text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Request a Consultation
-        </h3>
-        <p className="text-white/60 text-xs sm:text-sm mt-1 leading-relaxed">
-          Tell us about your brand goals. Our experts will analyze your market and respond within 24 hours.
-        </p>
-      </div>
+      )}
 
       <form
         id="contact-form"
@@ -195,75 +207,98 @@ export default function ContactCTA({
         data-title="Consultation Request Form"
         aria-label="Consultation Request Form"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3.5"
+        className="flex flex-col gap-4 text-left"
       >
-        {/* Full Name */}
-        <div className="flex flex-col gap-1">
-          <label htmlFor="contact-name" className="text-xs font-semibold text-white/90">
-            Full Name <span className="text-[#007FFF]">*</span>
+        {/* Row 1: First Name & Last Name */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="contact-first-name" className="text-xs font-semibold text-white/90">
+              First Name <span className="text-[#007FFF]">*</span>
+            </label>
+            <input
+              id="contact-first-name"
+              name="first_name"
+              data-name="first_name"
+              type="text"
+              required
+              autoComplete="given-name"
+              placeholder="First Name *"
+              value={formData.firstName}
+              onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/35"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="contact-last-name" className="text-xs font-semibold text-white/90">
+              Last Name <span className="text-[#007FFF]">*</span>
+            </label>
+            <input
+              id="contact-last-name"
+              name="last_name"
+              data-name="last_name"
+              type="text"
+              required
+              autoComplete="family-name"
+              placeholder="Last Name *"
+              value={formData.lastName}
+              onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/35"
+            />
+          </div>
+        </div>
+
+        {/* Row 2: Business Email Address */}
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="contact-email" className="text-xs font-semibold text-white/90">
+            Business Email Address <span className="text-[#007FFF]">*</span>
           </label>
           <input
-            id="contact-name"
-            name="name"
-            type="text"
+            id="contact-email"
+            name="email"
+            data-name="email"
+            type="email"
             required
-            autoComplete="name"
-            placeholder="e.g. Saif Al-Mansoor"
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
+            autoComplete="email"
+            placeholder="name@company.com"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/35"
           />
         </div>
 
-        {/* Work Email & Phone Number Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="contact-email" className="text-xs font-semibold text-white/90">
-              Work Email <span className="text-[#007FFF]">*</span>
-            </label>
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@company.com"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label htmlFor="contact-phone" className="text-xs font-semibold text-white/90">
-              Phone / WhatsApp <span className="text-[#007FFF]">*</span>
-            </label>
-            <input
-              id="contact-phone"
-              name="phone"
-              type="tel"
-              required
-              autoComplete="tel"
-              placeholder="+971 50 123 4567"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30"
-            />
-          </div>
+        {/* Row 3: Phone / WhatsApp Number */}
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="contact-phone" className="text-xs font-semibold text-white/90">
+            Phone / WhatsApp Number <span className="text-[#007FFF]">*</span>
+          </label>
+          <input
+            id="contact-phone"
+            name="phone"
+            data-name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            placeholder="+971 50 123 4567"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/35"
+          />
         </div>
 
-        {/* Service Interested In */}
-        <div className="flex flex-col gap-1">
+        {/* Row 4: Service Interested In */}
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-service" className="text-xs font-semibold text-white/90">
             Service Interested In <span className="text-[#007FFF]">*</span>
           </label>
           <select
             id="contact-service"
             name="service"
+            data-name="service"
             required
             value={formData.service}
             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
           >
             {SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt} className="bg-[#1C1C1C] text-white">
@@ -273,20 +308,21 @@ export default function ContactCTA({
           </select>
         </div>
 
-        {/* Estimated Budget */}
-        <div className="flex flex-col gap-1">
+        {/* Row 5: Estimated Budget */}
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-budget" className="text-xs font-semibold text-white/90">
             Estimated Budget
           </label>
           <select
             id="contact-budget"
             name="budget"
+            data-name="budget"
             value={formData.budget}
             onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors cursor-pointer"
           >
             <option value="" className="bg-[#1C1C1C] text-white/50">
-              Select an estimated budget (optional)
+              Select estimated budget (optional)
             </option>
             {BUDGET_OPTIONS.map((b) => (
               <option key={b} value={b} className="bg-[#1C1C1C] text-white">
@@ -296,25 +332,26 @@ export default function ContactCTA({
           </select>
         </div>
 
-        {/* Message / Brief */}
-        <div className="flex flex-col gap-1">
+        {/* Row 6: Your Message */}
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-message" className="text-xs font-semibold text-white/90">
-            Project Brief / Message
+            Your Message
           </label>
           <textarea
             id="contact-message"
             name="message"
-            rows={2}
-            placeholder="Tell us about your objectives, current challenges, or timeline..."
+            data-name="message"
+            rows={3}
+            placeholder="Tell us about your brand, current challenges, or goals..."
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/30 resize-none"
+            className="w-full bg-[#1C1C1C] border border-[#2D2D2D] rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:border-[#007FFF] focus:outline-none transition-colors placeholder:text-white/35 resize-none"
           />
         </div>
 
-        {/* Google reCAPTCHA v2 */}
-        <div className="pt-1 flex flex-col items-center sm:items-start">
-          <div className="transform scale-[0.88] sm:scale-100 origin-center sm:origin-left">
+        {/* Row 7: Google reCAPTCHA v2 (Centered) */}
+        <div className="pt-1 flex justify-center">
+          <div className="transform scale-[0.90] sm:scale-100 origin-center">
             <ReCAPTCHA
               ref={recaptchaRef}
               sitekey={recaptchaSiteKey}
@@ -335,19 +372,19 @@ export default function ContactCTA({
           </div>
         </div>
 
-        {/* Error notification */}
+        {/* Error Notification */}
         {errorMsg && (
-          <p className="text-red-400 bg-red-950/40 border border-red-800/50 text-[12px] text-center font-medium py-2 px-3 rounded-lg animate-in fade-in">
+          <p className="text-red-400 bg-red-950/40 border border-red-800/50 text-[12px] text-center font-medium py-2.5 px-3.5 rounded-lg animate-in fade-in">
             {errorMsg}
           </p>
         )}
 
-        {/* Submit Button */}
+        {/* Row 8: Big Prominent Submit Button */}
         <button
           type="submit"
           data-submission-type="submit"
           disabled={isSubmitting}
-          className="mt-1 w-full bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.98] text-white font-bold text-sm py-3.5 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#007FFF]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none"
+          className="mt-1 w-full bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.98] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#007FFF]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none"
         >
           {isSubmitting ? (
             <>
@@ -356,15 +393,16 @@ export default function ContactCTA({
             </>
           ) : (
             <>
-              <span>Request Free Consultation</span>
+              <span>Submit Request</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </>
           )}
         </button>
 
-        <p className="text-white/40 text-[11px] text-center flex items-center justify-center gap-1.5 pt-1">
+        {/* Row 9: Privacy note */}
+        <p className="text-white/45 text-[11px] text-center flex items-center justify-center gap-1.5 pt-1">
           <ShieldCheck className="w-3.5 h-3.5 text-white/50" />
-          <span>Your information is protected under strict confidentiality.</span>
+          <span>This site is protected by reCAPTCHA and your data is kept strictly confidential.</span>
         </p>
       </form>
     </div>
@@ -395,7 +433,7 @@ export default function ContactCTA({
 
               <h3 className="text-2xl font-bold text-white mb-2">Request Received!</h3>
               <p className="text-white/70 text-xs sm:text-sm max-w-[320px] leading-relaxed mb-6 font-medium">
-                Thank you, {formData.name || 'there'}. Our strategic team has received your inquiry and will reach out to you within 24 hours.
+                Thank you, {formData.firstName || 'there'}. Our strategic team has received your inquiry and will reach out to you within 24 hours.
               </p>
 
               <button
@@ -412,64 +450,86 @@ export default function ContactCTA({
     );
   }
 
-  // Full Landing Page CTA Section
-  const innerContent = (
-    <div className="w-full max-w-[1200px] flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
-      {/* Left Column: Playful Brand Hook & Statement */}
-      <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-[500px]">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/90 text-xs font-semibold mb-6">
-          <span className="w-2 h-2 rounded-full bg-[#007FFF] animate-pulse" />
-          Dubai &amp; UAE Strategic Partner
-        </div>
-
-        <h2 className="font-jakarta font-bold text-[34px] sm:text-[46px] md:text-[54px] lg:text-[60px] leading-[1.08] tracking-tight text-white mb-4">
-          Ready to scale your brand?
-        </h2>
-
-        <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-[420px] leading-relaxed font-medium mb-8">
-          Request a consultation with our digital strategists and discover bespoke growth models tailored for your market.
-        </p>
-
-        {/* Smileys Cluster Branding Element */}
-        <div className="hidden sm:block relative mt-4 h-[140px] w-full max-w-[400px] scale-90 lg:scale-100 origin-center lg:origin-left select-none pointer-events-none">
-          <div className="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-white flex items-center justify-center z-10 border border-[#222]">
-            <SmileyFace className="w-12 h-12 -rotate-[15deg]" />
-          </div>
-          <div className="absolute bottom-8 left-12 w-24 h-24 rounded-full bg-[#1A1A1A] flex items-center justify-center z-0 border border-[#333]">
-            <SmileyFace className="w-12 h-12 rotate-[10deg]" eyeColor="#FFF" />
-          </div>
-          <div className="absolute -bottom-3 left-24 w-20 h-20 rounded-full bg-[#007FFF] flex items-center justify-center z-20 border-2 border-white/40 shadow-lg shadow-[#007FFF]/40">
-            <SmileyFace className="w-10 h-10 rotate-[20deg]" eyeColor="#FFF" />
-          </div>
-          <div className="absolute bottom-12 left-32 w-16 h-16 rounded-full bg-white flex items-center justify-center z-30 border border-[#222]">
-            <SmileyFace className="w-8 h-8" />
-          </div>
-          <div className="absolute bottom-0 left-44 w-20 h-20 rounded-full bg-[#1A1A1A] flex items-center justify-center z-10 border border-[#333]">
-            <SmileyFace className="w-10 h-10 -rotate-[10deg]" eyeColor="#FFF" />
-          </div>
-        </div>
-      </div>
-
-      {/* Right Column: Form Card */}
-      <div className="w-full flex justify-center lg:justify-end">
-        {formCard}
-      </div>
-    </div>
-  );
-
+  // Full Landing Page Section: Centered Layout (Proportion & Alignment like reference)
   return (
     <>
-      {contained ? (
-        <section className="bg-white w-full px-3 sm:px-8 md:px-12 lg:px-16 py-8 md:py-16 flex justify-center">
-          <div className="w-full bg-[#000000] text-white rounded-[24px] sm:rounded-[36px] md:rounded-[44px] px-4 sm:px-8 md:px-12 py-8 md:py-14 relative overflow-hidden flex justify-center border border-[#222222]">
-            {innerContent}
+      <section className="bg-[#000000] text-white w-full py-16 sm:py-24 px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden flex flex-col items-center justify-center border-t border-[#161616]">
+        {/* Subtle ambient gradient glow in background */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#007FFF]/10 blur-[130px] rounded-full pointer-events-none select-none" />
+
+        <div className="w-full max-w-[840px] flex flex-col items-center text-center relative z-10">
+          
+          {/* Centered Top Headline */}
+          <h2 className="font-jakarta font-bold text-[36px] sm:text-[48px] md:text-[56px] lg:text-[62px] leading-[1.08] tracking-tight text-white mb-4">
+            Have a question? <br />
+            <span className="text-white/90">Let&apos;s get it answered</span>
+          </h2>
+
+          <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-[540px] leading-relaxed font-medium mb-8 sm:mb-10">
+            One of our senior consultants will contact you shortly. Here&apos;s what you can expect:
+          </p>
+
+          {/* 3 Expectation Value Props (Centered Horizontal Row) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-[760px] w-full mb-10 sm:mb-12">
+            <div className="flex flex-col items-center text-center gap-2.5">
+              <div className="w-10 h-10 rounded-full bg-[#007FFF]/15 border border-[#007FFF]/40 flex items-center justify-center text-[#007FFF] shadow-md shadow-[#007FFF]/20">
+                <Check className="w-5 h-5 stroke-[2.5]" />
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 font-medium max-w-[210px] leading-snug">
+                Schedule time with our strategic advisory team
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center text-center gap-2.5">
+              <div className="w-10 h-10 rounded-full bg-[#007FFF]/15 border border-[#007FFF]/40 flex items-center justify-center text-[#007FFF] shadow-md shadow-[#007FFF]/20">
+                <Check className="w-5 h-5 stroke-[2.5]" />
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 font-medium max-w-[210px] leading-snug">
+                Explore real case studies from companies like yours
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center text-center gap-2.5">
+              <div className="w-10 h-10 rounded-full bg-[#007FFF]/15 border border-[#007FFF]/40 flex items-center justify-center text-[#007FFF] shadow-md shadow-[#007FFF]/20">
+                <Check className="w-5 h-5 stroke-[2.5]" />
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 font-medium max-w-[210px] leading-snug">
+                Learn how Hala scales your revenue and brand
+              </p>
+            </div>
           </div>
-        </section>
-      ) : (
-        <section className="bg-[#000000] text-white w-full py-10 md:py-16 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden flex items-center justify-center border-t border-[#111111]">
-          {innerContent}
-        </section>
-      )}
+
+          {/* "OR REACH US DIRECTLY" Pill */}
+          <div className="flex flex-col items-center gap-2 mb-10 sm:mb-12">
+            <span className="text-[11px] font-bold tracking-[0.18em] text-white/40 uppercase">
+              Or reach us directly
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-2xl bg-[#141414] hover:bg-[#1C1C1C] border border-[#2B2B2B] hover:border-[#007FFF]/50 text-white text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-sm group"
+              title="Click to copy email address"
+            >
+              <Mail className="w-4 h-4 text-[#007FFF]" />
+              <span>Contact@halatechnology.ae</span>
+              {copied ? (
+                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 text-white/40 group-hover:text-white transition-colors" />
+              )}
+            </button>
+            {copied && (
+              <span className="text-[11px] text-emerald-400 font-medium animate-in fade-in">
+                Copied to clipboard!
+              </span>
+            )}
+          </div>
+
+          {/* Centered Form Card (Middle of the layout) */}
+          {formCard}
+
+        </div>
+      </section>
 
       {/* Landing Page Success Modal */}
       {showSuccessModal && (
@@ -490,7 +550,7 @@ export default function ContactCTA({
 
             <h3 className="text-2xl font-bold text-white mb-2">Request Received!</h3>
             <p className="text-white/70 text-xs sm:text-sm max-w-[320px] leading-relaxed mb-6 font-medium">
-              Thank you, {formData.name || 'there'}. Our team has received your inquiry and will reach out to you within 24 hours.
+              Thank you, {formData.firstName || 'there'}. Our strategic team has received your inquiry and will reach out to you within 24 hours.
             </p>
 
             <button
