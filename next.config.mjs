@@ -66,6 +66,7 @@ const nextConfig = {
     removeConsole: isDev ? false : { exclude: ['error', 'warn'] },
   },
   experimental: {
+    agentUpgrade: 'security',
     optimizePackageImports: ['lucide-react', 'framer-motion', '@gsap/react', 'gsap'],
   },
   images: {
