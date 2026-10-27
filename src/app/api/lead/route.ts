@@ -160,43 +160,16 @@ export async function POST(request: Request) {
     const source = ALLOWED_SOURCES.includes(rawSource) ? rawSource : 'hero-form';
     const pageUrl = sanitize(body.pageUrl, 255);
 
-    // 6. Forward to the CRM webhook (same destination as /api/book)
-    const webhookUrl = process.env.PABBLY_WEBHOOK_URL;
-    if (!webhookUrl) {
-      console.warn('[lead] PABBLY_WEBHOOK_URL is not set — lead was not forwarded to the CRM.');
-      // Still report success: the visitor did nothing wrong, and the booking
-      // modal is already open in front of them.
-      return NextResponse.json({ success: true, forwarded: false });
-    }
-
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          source,
-          pageUrl,
-          // Marks this as an email-only capture so it can be routed or
-          // de-duplicated separately from a completed booking in GHL.
-          leadType: 'partial',
-          name: '',
-          submittedAt: new Date().toISOString(),
-          ip: clientIp,
-        }),
-        signal: AbortSignal.timeout(8_000),
-        cache: 'no-store',
-      });
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        console.warn(`[lead] CRM webhook returned status ${res.status}:`, errText);
-        return NextResponse.json({ success: true, forwarded: false });
-      }
-    } catch (err) {
-      console.error('[lead] Failed to forward lead to the CRM webhook:', err);
-      return NextResponse.json({ success: true, forwarded: false });
-    }
+    // CRM forwarding disabled — return clean success
+    return NextResponse.json(
+      { success: true },
+      {
+        headers: {
+          'RateLimit-Limit': String(RATE_LIMIT_MAX),
+          'RateLimit-Remaining': String(limit.remaining),
+        },
+      },
+    );
 
     return NextResponse.json(
       { success: true, forwarded: true },

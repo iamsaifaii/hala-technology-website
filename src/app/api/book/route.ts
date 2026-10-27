@@ -340,49 +340,7 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    // 9. Forward lead to the CRM webhook.
-    //    No hardcoded fallback: the endpoint is unauthenticated, so committing
-    //    it would let anyone inject leads straight into the sales pipeline.
-    const pabblyWebhookUrl = process.env.PABBLY_WEBHOOK_URL;
-    if (pabblyWebhookUrl) {
-      try {
-        const pabblyPayload = {
-          name,
-          email,
-          jobTitle,
-          country,
-          date,
-          time,
-          budget: safeBudget,
-          howDidYouHear: safeHowDidYouHear,
-          services: services.join(', '),
-          servicesList: services,
-          message,
-          pageUrl: sanitize(body.pageUrl, 255),
-          ip: clientIp,
-          submittedAt: new Date().toISOString(),
-        };
-
-        const pabblyRes = await fetch(pabblyWebhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(pabblyPayload),
-          signal: AbortSignal.timeout(8_000),
-          cache: 'no-store',
-        });
-
-        if (!pabblyRes.ok) {
-          const errText = await pabblyRes.text().catch(() => '');
-          console.warn(`[booking] CRM webhook returned status ${pabblyRes.status}:`, errText);
-        }
-      } catch (pabblyErr) {
-        console.error('[booking] Failed to forward lead to the CRM webhook:', pabblyErr);
-      }
-    } else {
-      console.warn('[booking] PABBLY_WEBHOOK_URL is not set — lead was not forwarded to the CRM.');
-    }
-
-    // 10. Send email via Resend
+    // 9. Send email via Resend
     if (resend) {
       const { error: sendError } = await resend.emails.send({
         from: 'Hala Booking <Contact@halatechnology.ae>',

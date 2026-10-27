@@ -131,6 +131,12 @@ export default function ContactCTA({
   const [errorMsg, setErrorMsg] = useState('');
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
+  useEffect(() => {
+    if (initialEmail) {
+      setFormData(prev => ({ ...prev, email: initialEmail }));
+    }
+  }, [initialEmail]);
+
   // Calendar Helpers
   const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
   const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
@@ -186,17 +192,6 @@ export default function ContactCTA({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to submit booking request');
-
-      // Notify GHL's external tracking script about the submission.
-      // The tracker listens for native submit events and reads form data via
-      // FormData(form). Because we use fetch() + preventDefault(), it never
-      // sees the submission otherwise — which is why leads arrived blank.
-      try {
-        const form = document.getElementById('booking-form') as HTMLFormElement | null;
-        if (form) {
-          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: false }));
-        }
-      } catch { /* best-effort — booking still went through via /api/book */ }
 
       playSuccessSound();
       router.push('/thank-you');
@@ -414,32 +409,6 @@ export default function ContactCTA({
           className="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1 custom-scrollbar"
           onSubmit={handleSubmit}
         >
-          {/*
-            GoHighLevel external tracking reads fields via `new FormData(form)`:
-            it only sees inputs with a `name`, and it skips type="hidden".
-            Services (toggle pills) and the chosen slot aren't real inputs, so
-            they are mirrored here as visually hidden, read-only text inputs.
-            We also include standard GHL contact field mirrors (first_name, last_name,
-            full_name, title, notes, lead_source) for 100% CRM compatibility.
-          */}
-          <label htmlFor="booking-services" className="sr-only">Services Needed</label>
-          <input id="booking-services" type="text" name="services" data-name="services" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.services.join(', ')} />
-          <label htmlFor="booking-appointment-date" className="sr-only">Appointment Date</label>
-          <input id="booking-appointment-date" type="text" name="appointment_date" data-name="appointment_date" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedDate ? selectedDate.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : ''} />
-          <label htmlFor="booking-appointment-time" className="sr-only">Appointment Time</label>
-          <input id="booking-appointment-time" type="text" name="appointment_time" data-name="appointment_time" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={selectedTime ?? ''} />
-          <label htmlFor="booking-first-name" className="sr-only">First Name</label>
-          <input id="booking-first-name" type="text" name="first_name" data-name="first_name" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.name.trim().split(/\s+/)[0] || ''} />
-          <label htmlFor="booking-last-name" className="sr-only">Last Name</label>
-          <input id="booking-last-name" type="text" name="last_name" data-name="last_name" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.name.trim().split(/\s+/).slice(1).join(' ') || ''} />
-          <label htmlFor="booking-full-name" className="sr-only">Full Name</label>
-          <input id="booking-full-name" type="text" name="full_name" data-name="full_name" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.name} />
-          <label htmlFor="booking-title" className="sr-only">Title</label>
-          <input id="booking-title" type="text" name="title" data-name="title" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.jobTitle} />
-          <label htmlFor="booking-notes" className="sr-only">Notes</label>
-          <input id="booking-notes" type="text" name="notes" data-name="notes" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.message} />
-          <label htmlFor="booking-lead-source" className="sr-only">Lead Source</label>
-          <input id="booking-lead-source" type="text" name="lead_source" data-name="lead_source" readOnly tabIndex={-1} aria-hidden="true" className="sr-only" value={formData.howDidYouHear} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label htmlFor="booking-name" className="text-[11px] font-semibold text-white/90">Full Name *</label>
