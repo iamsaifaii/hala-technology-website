@@ -187,6 +187,17 @@ export default function ContactCTA({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to submit booking request');
 
+      // Notify GHL's external tracking script about the submission.
+      // The tracker listens for native submit events and reads form data via
+      // FormData(form). Because we use fetch() + preventDefault(), it never
+      // sees the submission otherwise — which is why leads arrived blank.
+      try {
+        const form = document.getElementById('booking-form') as HTMLFormElement | null;
+        if (form) {
+          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: false }));
+        }
+      } catch { /* best-effort — booking still went through via /api/book */ }
+
       playSuccessSound();
       router.push('/thank-you');
     } catch (err: any) {

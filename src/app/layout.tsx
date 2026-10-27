@@ -139,14 +139,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ConsentGatedScripts />
 
         {/*
-          GoHighLevel / LeadConnector External Tracking — loaded globally before </body>.
-          Rendered without async so React keeps it at the end of <body> as required
-          by HighLevel for complete DOM availability and form capture.
+          GoHighLevel / LeadConnector External Tracking.
+          Uses Next.js <Script> with afterInteractive so the tracker loads AFTER
+          React hydration — ensuring form field values are present in the DOM
+          when GHL scans via FormData. A bare <script> fires before hydration
+          and reads every field as empty, which is why leads arrived blank.
         */}
-        <script
+        <Script
+          id="ghl-tracking"
           src="https://link.msgsndr.com/js/external-tracking.js"
           data-tracking-id="tk_36f0e8fca7294e6db129686edff0422f"
-        ></script>
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
