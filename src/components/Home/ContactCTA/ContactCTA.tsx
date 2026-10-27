@@ -184,7 +184,7 @@ export default function ContactCTA({
 
   // The Centered White Glassmorphism Form Card
   const formCard = (
-    <div className="w-full max-w-[580px] bg-white/95 backdrop-blur-2xl border border-white/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5),0_1px_0_0_rgba(255,255,255,0.8)_inset] rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-slate-900 relative mx-auto">
+    <div className="w-full max-w-[580px] bg-white/85 backdrop-blur-2xl border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.09),0_0_0_1px_rgba(255,255,255,0.8)_inset] rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-slate-900 relative mx-auto">
       {formOnly && (
         <div className="mb-6 text-center pt-1 px-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FFF]/10 border border-[#007FFF]/25 text-[#007FFF] text-[11px] font-semibold tracking-wide uppercase mb-2">
@@ -452,7 +452,7 @@ export default function ContactCTA({
     );
   }
 
-  // Section content layout
+  // Section content layout (all white background, dark typography like other sections)
   const sectionContent = (
     <div className="w-full max-w-[840px] flex flex-col items-center text-center relative z-10">
       {/* Hala Logo */}
@@ -464,23 +464,23 @@ export default function ContactCTA({
           height={26}
           style={{ width: 'auto', height: '26px' }}
           priority
-          className="brightness-0 invert"
         />
       </div>
 
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-4 sm:mb-6">
-        <Sparkles className="w-3.5 h-3.5 text-[#007FFF]" /> 15-Minute Free Strategy Call
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007FFF]/10 border border-[#007FFF]/25 text-[#007FFF] text-xs font-semibold mb-4 sm:mb-6">
+        <Sparkles className="w-3.5 h-3.5 text-[#007FFF]" />
+        <span>15-Minute Free Strategy Call</span>
       </div>
 
-      <h2 className="font-jakarta font-bold text-3xl sm:text-5xl md:text-[58px] leading-[1.08] tracking-tight mb-2 text-white">
+      <h2 className="font-jakarta font-bold text-3xl sm:text-5xl md:text-[58px] leading-[1.08] tracking-tight mb-2 text-[#111111]">
         See if Hala is<br />
         the right fit for you
       </h2>
-      <h2 className="font-jakarta text-[30px] sm:text-[44px] md:text-[56px] leading-[1] text-white/90 mb-4 sm:mb-6">
+      <h2 className="font-jakarta text-[30px] sm:text-[44px] md:text-[56px] leading-[1] text-[#444444] mb-4 sm:mb-6 font-medium">
         (it totally is)
       </h2>
 
-      <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-[440px] leading-relaxed font-medium mb-10 sm:mb-12">
+      <p className="text-[#555555] text-sm sm:text-base md:text-lg max-w-[440px] leading-relaxed font-normal mb-10 sm:mb-12">
         Schedule a quick, 15-minute guided walkthrough with our team.
       </p>
 
@@ -489,24 +489,14 @@ export default function ContactCTA({
     </div>
   );
 
-  // Full Landing Page Section: Centered Layout with White Glassmorphism Card
+  // Full Landing Page Section: Pure White Background (Matches other sections)
   return (
     <>
-      {contained ? (
-        <section className="bg-white w-full px-3 sm:px-8 md:px-12 lg:px-16 py-8 md:py-16 flex justify-center">
-          <div className="w-full bg-[#000000] text-white rounded-[24px] sm:rounded-[36px] md:rounded-[44px] px-4 sm:px-8 md:px-12 py-12 md:py-20 relative overflow-hidden flex justify-center border border-[#222222]">
-            {/* Subtle ambient gradient glow in background */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#007FFF]/15 blur-[130px] rounded-full pointer-events-none select-none" />
-            {sectionContent}
-          </div>
-        </section>
-      ) : (
-        <section className="bg-[#000000] text-white w-full py-16 sm:py-24 px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden flex flex-col items-center justify-center border-t border-[#161616]">
-          {/* Subtle ambient gradient glow in background */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#007FFF]/12 blur-[130px] rounded-full pointer-events-none select-none" />
-          {sectionContent}
-        </section>
-      )}
+      <section className="w-full bg-white text-[#111111] py-16 sm:py-24 px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden flex flex-col items-center justify-center border-t border-[#EAEAEA]">
+        {/* Soft ambient gradient glow for subtle depth */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#007FFF]/[0.04] blur-[130px] rounded-full pointer-events-none select-none" />
+        {sectionContent}
+      </section>
 
       {/* Landing Page Success Modal */}
       {successModalMarkup}
