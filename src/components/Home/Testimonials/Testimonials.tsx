@@ -47,7 +47,7 @@ const TESTIMONIALS: Testimonial[] = [
 // Single landscape (16:9) client testimonial video.
 const VIDEO_TESTIMONIAL = {
   src: '/videos/client-testimonial-benjamin-sarah.mp4',
-  poster: '',
+  poster: '/videos/client-testimonial-poster.jpg',
   client: 'Benjamin & Sarah',
   subtitle: 'Honest words from people we’ve been building with',
 };
