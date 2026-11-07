@@ -153,7 +153,15 @@ div[id*="gtm_debug"] * {
 }
 
 /* ─── Blog Article Content Link Styling ──────────────── */
-.blog-content a {
+/* Ensures ALL anchor tags inside blog content render consistently as blue
+   links, regardless of which Portable Text mark or component created them,
+   even when nested with <strong>, <em>, or <span> elements. */
+.blog-content a,
+.blog-content a:link,
+.blog-content a:visited,
+.blog-content a *,
+.blog-content a:link *,
+.blog-content a:visited * {
   color: #007FFF !important;
   font-weight: 600 !important;
   text-decoration: underline !important;
@@ -162,7 +170,8 @@ div[id*="gtm_debug"] * {
   transition: all 0.2s ease !important;
 }
 
-.blog-content a:hover {
+.blog-content a:hover,
+.blog-content a:hover * {
   color: #0055b3 !important;
   text-decoration-color: #0055b3 !important;
 }

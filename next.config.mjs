@@ -168,6 +168,15 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ── www → non-www canonical redirect ──
+      // Ensures all www.halatechnology.ae requests are permanently redirected
+      // to halatechnology.ae, preventing "URL is not in property" in GSC.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.halatechnology.ae' }],
+        destination: 'https://halatechnology.ae/:path*',
+        permanent: true,
+      },
       {
         source: '/our-team',
         destination: '/about',

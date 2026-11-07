@@ -107,9 +107,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ? urlForImage(post.mainImage)?.width(1200).height(630).url()
       : `${BASE_URL}/og-image.png`;
 
+  // Use the article's focus keyword instead of inheriting the root layout's
+  // generic service keywords (digital marketing, SEO, web development, etc.)
+  const keywordsList = post.focusKeyword
+    ? post.focusKeyword.split(',').map((k: string) => k.trim()).filter(Boolean)
+    : (Array.isArray(post.categories) && post.categories.length > 0 ? post.categories : [post.title]);
+
   return {
     title: seoTitle,
     description: seoDescription,
+    keywords: keywordsList,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -211,7 +218,7 @@ const ptComponents = {
       );
     },
     strong: ({ children }: any) => (
-      <strong className="font-bold text-[#111111]">{children}</strong>
+      <strong className="font-bold text-inherit">{children}</strong>
     ),
     em: ({ children }: any) => (
       <em className="italic">{children}</em>
