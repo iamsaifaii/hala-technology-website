@@ -29,41 +29,41 @@ const SERVICES: ServiceItem[] = [
     Icon: PenTool, 
     title: 'Branding', 
     desc: 'Crafting unique identities',
-    href: '/branding',
+    href: '/branding-services',
     subItems: [
-      { title: 'Graphic Designing', href: '/branding/graphic-design' },
-      { title: 'Video Editing', href: '/branding/video-editing' },
-      { title: 'Content Creation', href: '/branding/content-creation' },
+      { title: 'Graphic Designing', href: '/graphic-design-services-in-dubai' },
+      { title: 'Video Editing', href: '/video-editing-services-dubai' },
+      { title: 'Content Creation', href: '/content-creation-services' },
     ]
   },
   { 
     Icon: LayoutTemplate, 
     title: 'Web Development', 
     desc: 'Fast, modern, and responsive websites',
-    href: '/website-development'
+    href: '/web-development-services-in-dubai'
   },
   { 
     Icon: BarChart3, 
     title: 'Digital Marketing', 
     desc: 'Rank higher and boost your sales',
-    href: '/digital-marketing',
+    href: '/best-digital-marketing-services-in-dubai',
     subItems: [
-      { title: 'SEO', href: '/seo' },
-      { title: 'SMM', href: '/smm' },
-      { title: 'PPC', href: '/ppc' },
+      { title: 'SEO', href: '/best-seo-services-in-dubai' },
+      { title: 'SMM', href: '/social-media-marketing-services-in-dubai' },
+      { title: 'PPC', href: '/ppc-service-in-dubai' },
     ]
   },
   { 
     Icon: Bot, 
     title: 'AI Agent', 
     desc: 'Automate tasks intelligently',
-    href: '/ai-agent'
+    href: '/ai-agent-services'
   },
   { 
     Icon: MessageCircle, 
     title: 'WhatsApp Automation', 
     desc: 'Seamless customer communication',
-    href: '/whatsapp-automation'
+    href: '/whatsapp-automation-services'
   },
 ];
 

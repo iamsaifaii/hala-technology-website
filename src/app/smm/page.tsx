@@ -60,7 +60,7 @@ export default function SMMPage() {
       <ServiceSchema
         name="Social Media Marketing Services in Dubai"
         description="Boost your online presence with our social media marketing services in Dubai. We help brands create engaging content and campaigns."
-        url="https://halatechnology.ae/smm"
+        url="https://halatechnology.ae/social-media-marketing-services-in-dubai"
         serviceType="Social Media Marketing Services"
       />
       <Navbar />

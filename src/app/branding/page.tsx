@@ -74,7 +74,7 @@ export default function BrandingPage() {
       <ServiceSchema
         name="Branding Services in Dubai"
         description="Looking for branding services in Dubai? Hala Technology crafts unique brand identities that help your business stand out."
-        url="https://halatechnology.ae/branding"
+        url="https://halatechnology.ae/branding-services"
         serviceType="Branding Services"
       />
       <BrandingHeroSection />

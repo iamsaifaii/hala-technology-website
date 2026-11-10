@@ -30,25 +30,25 @@ const categories: ServiceCategory[] = [
         id: 'digital-marketing',
         title: 'Digital Marketing',
         description: 'Are you struggling to reach your target audience or convert clicks into customers? At Hala Technology, we provide professional digital marketing services in Dubai that help businesses grow smarter and faster. From SEO to PPC, social media marketing to content strategies, our experts use proven methods to increase visibility, drive qualified leads, and maximize ROI.',
-        href: '/digital-marketing'
+        href: '/best-digital-marketing-services-in-dubai'
       },
       {
         id: 'seo',
         title: 'Search Engine Optimization',
         description: 'Looking for professional SEO services in Dubai that help your business stand out online? At Hala Technology, we specialize in delivering data-driven, innovative, and strategic SEO solutions that not only improve rankings but also drive real results. Whether you need keyword research, on-page optimization, technical SEO or complete search engine optimization management, our team is here to turn your website into a powerful lead generating platform.',
-        href: '/seo'
+        href: '/best-seo-services-in-dubai'
       },
       {
         id: 'whatsapp-automation',
         title: 'WhatsApp Automation',
         description: 'At Hala Technology, we help businesses transform WhatsApp from a simple chat tool into a powerful automated communication channel. Our WhatsApp Automation solutions streamline customer interactions, boost response times, and allow you to engage your audience around the clock without the need for constant manual effort.',
-        href: '/whatsapp-automation'
+        href: '/whatsapp-automation-services'
       },
       {
         id: 'content-creation',
         title: 'Content Creation',
         description: 'Struggling to create content that grabs attention and drives results? At Hala Technology, we provide professional content creation services in Dubai designed to help businesses communicate their brand story effectively. From website content to social media posts, blogs to video scripts, our creative team ensures your content not only looks great but also performs.',
-        href: '/branding/content-creation'
+        href: '/content-creation-services'
       }
     ]
   },
@@ -60,25 +60,25 @@ const categories: ServiceCategory[] = [
         id: 'web-development',
         title: 'Web Development',
         description: 'Looking for professional web development services in Dubai that deliver results? At Hala Technology, we design and develop websites that don’t just look good they perform, convert, and scale with your business. From custom websites to eCommerce Platforms, our expert developers combine creativity, strategy, and the latest technology to give your brand a strong online presence.',
-        href: '/website-development'
+        href: '/web-development-services-in-dubai'
       },
       {
         id: 'graphic-designing',
         title: 'Graphic Designing',
         description: 'Looking for professional graphic design services in Dubai that make your business stand out? At Hala Technology, we specialize in delivering eye-catching, innovative, and strategic designs that not only look stunning but also convert. Whether you need logo design, social media graphics, marketing materials, or complete brand identity design, our team is here to turn your ideas into impactful visuals.',
-        href: '/branding/graphic-design'
+        href: '/graphic-design-services-in-dubai'
       },
       {
         id: 'video-editing',
         title: 'Video Editing',
         description: 'Looking for professional video editing services in Dubai that bring your stories to life? At Hala Technology, we specialize in transforming your raw footage into polished, engaging, and impactful videos. Whether it’s for social media, corporate presentations, ads, or events, our expert editors use creativity and the latest tools to deliver videos that truly stand out.',
-        href: '/branding/video-editing'
+        href: '/video-editing-services-dubai'
       },
       {
         id: 'ai-agent',
         title: 'AI Agent',
         description: 'Looking to scale your business with the power of artificial intelligence? At Hala Technology, we provide advanced AI agent services in Dubai designed to automate repetitive tasks, boost efficiency, and improve customer experience. From chatbots to workflow automation, our AI solutions empower businesses to work smarter and stay ahead of the competition.',
-        href: '/ai-agent'
+        href: '/ai-agent-services'
       }
     ]
   }
@@ -124,7 +124,7 @@ function ServicesComponent() {
                     </h3>
                     <div className="flex items-center gap-2">
                       <Link 
-                        href={catIndex === 0 ? '/digital-marketing' : '/website-development'}
+                        href={catIndex === 0 ? '/best-digital-marketing-services-in-dubai' : '/web-development-services-in-dubai'}
                         className="w-8 h-8 rounded-full border border-[#d5d5d5] flex items-center justify-center bg-white transition-colors hover:border-[#007FFF] group cursor-pointer no-underline"
                         title={`Explore ${category.title}`}
                       >

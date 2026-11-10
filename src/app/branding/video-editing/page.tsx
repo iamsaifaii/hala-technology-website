@@ -58,7 +58,7 @@ export default function VideoEditingPage() {
       <ServiceSchema
         name="Video Editing Services Dubai"
         description="Hala Technology offers professional video editing services in Dubai for social media, ads & corporate videos. Turn raw footage into impact."
-        url="https://halatechnology.ae/branding/video-editing"
+        url="https://halatechnology.ae/video-editing-services-dubai"
         serviceType="Video Editing Services"
       />
       <VideoEditing />

@@ -48,7 +48,7 @@ export default function ContentCreationPage() {
       <ServiceSchema
         name="Content Creation Services"
         description="Hala Technology provides content creation services in Dubai, from website copy to social posts and video scripts, built to tell your brand story."
-        url="https://halatechnology.ae/branding/content-creation"
+        url="https://halatechnology.ae/content-creation-services"
         serviceType="Content Creation Services"
       />
       <ContentCreation />

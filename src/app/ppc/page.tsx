@@ -60,7 +60,7 @@ export default function PPCPage() {
       <ServiceSchema
         name="PPC Service in Dubai"
         description="Looking for PPC service in Dubai? Reach high-intent customers with optimized Google Ads campaigns built around your business goals."
-        url="https://halatechnology.ae/ppc"
+        url="https://halatechnology.ae/ppc-service-in-dubai"
         serviceType="Pay-Per-Click Advertising Services"
       />
       <Navbar />

@@ -61,7 +61,7 @@ export default function WebsiteDevelopmentPage() {
       <ServiceSchema
         name="Web Development Services in Dubai"
         description="Build a fast, modern website with web development services in Dubai. Hala Technology creates custom, responsive and conversion-focused websites."
-        url="https://halatechnology.ae/website-development"
+        url="https://halatechnology.ae/web-development-services-in-dubai"
         serviceType="Web Development Services"
       />
       <Navbar />

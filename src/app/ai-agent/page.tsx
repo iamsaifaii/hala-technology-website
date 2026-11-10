@@ -63,7 +63,7 @@ export default function AIAgentPage() {
       <ServiceSchema
         name="AI Agent Services"
         description="Transform your business with our AI agent services that automate workflows, handle customer queries and help teams work more efficiently."
-        url="https://halatechnology.ae/ai-agent"
+        url="https://halatechnology.ae/ai-agent-services"
         serviceType="AI Agent and Automation Services"
       />
       <Navbar />

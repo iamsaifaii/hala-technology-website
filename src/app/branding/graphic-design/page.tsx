@@ -73,7 +73,7 @@ export default function GraphicDesignPage() {
       <ServiceSchema
         name="Graphic Design Services in Dubai"
         description="Need creative visuals? Get graphic design services in Dubai for logos, ads and social media designs tailored to your business and audience."
-        url="https://halatechnology.ae/branding/graphic-design"
+        url="https://halatechnology.ae/graphic-design-services-in-dubai"
         serviceType="Graphic Design Services"
       />
       <GraphicDesignHero />

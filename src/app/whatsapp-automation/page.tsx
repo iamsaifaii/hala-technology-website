@@ -60,7 +60,7 @@ export default function WhatsAppAutomationPage() {
       <ServiceSchema
         name="WhatsApp Automation Services"
         description="Boost customer engagement with our whatsApp automation services for lead generation, follow-ups and support. Automate conversations 24/7."
-        url="https://halatechnology.ae/whatsapp-automation"
+        url="https://halatechnology.ae/whatsapp-automation-services"
         serviceType="WhatsApp Automation and Chatbot Services"
       />
       <Navbar />

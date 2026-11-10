@@ -58,7 +58,7 @@ export default function DigitalMarketingPage() {
       <ServiceSchema
         name="Digital Marketing Services in Dubai"
         description="Looking for digital marketing services in Dubai? Hala Technology helps businesses attract leads through SEO, PPC, social media and content."
-        url="https://halatechnology.ae/digital-marketing"
+        url="https://halatechnology.ae/best-digital-marketing-services-in-dubai"
         serviceType="Digital Marketing Services"
       />
       <Navbar />

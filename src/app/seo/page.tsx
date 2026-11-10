@@ -60,7 +60,7 @@ export default function SEOPage() {
       <ServiceSchema
         name="SEO Services in Dubai"
         description="Looking for the best SEO services in Dubai? Hala Technology helps improve Google rankings with technical, on-page and content optimization."
-        url="https://halatechnology.ae/seo"
+        url="https://halatechnology.ae/best-seo-services-in-dubai"
         serviceType="Search Engine Optimization Services"
       />
       <Navbar />
