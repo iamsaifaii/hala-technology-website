@@ -206,10 +206,20 @@ export const postType = defineType({
       service: 'serviceCategory',
       keyword: 'focusKeyword',
       media: 'mainImage',
+      slug: 'slug.current',
     },
     prepare(selection) {
-      const { title, author, service, keyword, media } = selection
-      const subtitleStr = [
+      const { title, author, service, keyword, media, slug } = selection
+
+      // Show the exact public URL in the document list. Copy this when
+      // requesting indexing in Search Console instead of typing a URL by
+      // hand — a hand-typed or root-level URL is what produced the recurring
+      // "Not found (404)" reports. Derived from the slug, so it cannot drift.
+      const liveUrl = slug
+        ? `halatechnology.ae/blogs/${String(slug).toLowerCase().trim().replace(/[\s_]+/g, '-')}`
+        : '⚠️ No slug yet — this article has no URL and cannot be published'
+
+      const meta = [
         author ? `by ${author}` : 'Hala Team',
         service ? `[${service}]` : '',
         keyword ? `🎯 ${keyword}` : '',
@@ -217,7 +227,7 @@ export const postType = defineType({
 
       return {
         title: title || 'Untitled Article',
-        subtitle: subtitleStr,
+        subtitle: `${liveUrl}  ·  ${meta}`,
         media,
       }
     },

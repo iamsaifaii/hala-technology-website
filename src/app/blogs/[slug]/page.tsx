@@ -3,11 +3,11 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { unstable_cache } from 'next/cache';
 import { ArrowLeft, User, Calendar, Tag } from 'lucide-react';
 import dynamic from 'next/dynamic';
 
 import JsonLd from '@/components/SEO/JsonLd';
+import { getSlugIndex } from '@/lib/blog-slugs';
 import { client } from '@/sanity/lib/client';
 import { urlForImage } from '@/sanity/lib/image';
 import { postQuery, postByIdQuery, allPostSlugsQuery, postPathsQuery } from '@/sanity/lib/queries';
@@ -19,26 +19,6 @@ const LatestBlogsSection = dynamic(() => import('@/components/Blogs/LatestBlogsS
 
 export const revalidate = 60;
 export const dynamicParams = true;
-
-/**
- * The slug-variant fallback below used to fetch every post slug in the dataset
- * on each miss. With `dynamicParams = true`, a bot hitting /blogs/<random> in a
- * loop turned that into two uncached full-collection queries per request. The
- * map is now cached and shared, so a flood of misses costs one query per hour.
- */
-const getSlugIndex = unstable_cache(
-  async () => {
-    const all = (await client.fetch(allPostSlugsQuery)) as Array<{ _id: string; slug: string }>;
-    const index: Record<string, string> = {};
-    for (const p of all || []) {
-      const norm = (p.slug || '').toLowerCase().trim().replace(/[\s_]+/g, '-');
-      if (norm) index[norm] = p._id;
-    }
-    return index;
-  },
-  ['blog-slug-index'],
-  { revalidate: 3600, tags: ['posts'] },
-);
 
 async function getPost(rawSlug: string) {
   const decodedSlug = decodeURIComponent(rawSlug || '');
