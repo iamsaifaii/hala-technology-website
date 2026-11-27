@@ -4,6 +4,31 @@ Read this once. It removes the recurring "my new blog shows 404 in Search Consol
 
 ---
 
+## ⚠️ Use ONE Studio
+
+> ## https://halatechnology.ae/studio
+>
+> Bookmark this. It is the only supported Studio.
+
+An older, separate **"Hala Smart Technologies Studio" / Hala CMS Portal** also
+exists on its own URL. **Do not use it.** It is deprecated because:
+
+- it runs **Sanity v3** while this one runs **v6** — three major versions apart;
+- it is deployed from a different repo that nobody maintains, so its schema
+  drifts out of sync with the website's;
+- its URL is a different browser origin, so it needs its own entry in Sanity's
+  CORS allowlist and breaks the moment that is missed. That is exactly what
+  caused the *"The structure tool crashed"* outage.
+
+Nothing is lost by switching: the website Studio contains **every field** the old
+portal had, plus three more. Both edit the **same** Sanity project and dataset
+(`gmjjzklq` / `production12`), so all existing content is already there.
+
+**Action for an admin:** delete the old portal's deployment so nobody can open it
+by accident, and remove its origin from the CORS list.
+
+---
+
 ## The 4-step process
 
 1. **Write the article in Sanity Studio** → `https://halatechnology.ae/studio`
@@ -103,6 +128,9 @@ root-level article URLs redirect to `/blogs/`.
 | Published, but the site still shows the old version | `SANITY_REVALIDATE_SECRET` missing or mismatched | See "Required deployment setting" above |
 | Article is live but missing from the sitemap | Sitemap cache not yet refreshed | The publish webhook now refreshes it; if the webhook is broken it takes up to 1 hour |
 | "Indexing request rejected" | You requested indexing for a URL that 404s | Only submit URLs listed in `/api/blog-status` |
+| **"The structure tool crashed"** in Studio | The Studio's origin is not in Sanity's CORS allowlist, so it cannot load the signed-in user | Add that exact origin at <https://www.sanity.io/manage/project/gmjjzklq/api> → CORS origins, with **Allow credentials ticked** |
+| Studio still crashes right after fixing CORS | The browser cached the *failed* preflight. Sanity sends `Access-Control-Max-Age: 600`, so a rejection sticks for up to 10 minutes | **Ctrl+Shift+R** (hard refresh), or open a new tab / wait 10 minutes. Not a code problem — nothing to deploy |
+| Studio fonts look wrong / CSP errors in console | `/studio` CSP is missing a Sanity CDN host | Add the host to `STUDIO_CSP` in `next.config.mjs` |
 
 ---
 
