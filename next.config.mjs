@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -41,11 +41,14 @@ const CSP = [
  */
 const STUDIO_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com https://*.sanity.io",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io https://lh3.googleusercontent.com",
-  "media-src 'self' data: blob: https://cdn.sanity.io",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com https://*.sanity-cdn.com https://*.sanity.io",
+  // Studio styles and fonts are served from Sanity's design-system CDN. Omitting
+  // these hosts blocked InterVariable and left the Studio rendering in a
+  // fallback font with console errors on every load.
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.sanity.io https://*.sanity-cdn.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://design-system-static.sanity.io https://*.sanity.io https://*.sanity-cdn.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io https://*.sanity-cdn.com https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
+  "media-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io",
   "connect-src 'self' https://*.sanity.io wss://*.sanity.io https://*.sanity-cdn.com https://*.api.sanity.io",
   "frame-src 'self' https://*.sanity.io",
   "worker-src 'self' blob:",
