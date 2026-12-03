@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 import { withSentryConfig } from '@sentry/nextjs/config';
+import { SITE_REDIRECTS } from './src/lib/redirects.mjs';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -171,213 +172,36 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // ── Website design page: retired URLs, ONE hop from www as well ──
-      // Rules are matched in order, so these must sit ABOVE the generic
-      // www → non-www rule below. Without them, a www link to an old URL —
-      // which is exactly what the CMS blog posts contain — would chain:
-      //   www/old → apex/old → apex/website-design-company-in-dubai
-      ...[
-        '/web-development-services-in-dubai',
-        '/website-development',
-        '/web-development',
-        '/website-development-agency',
-      ].map((source) => ({
-        source,
-        has: [{ type: 'host', value: 'www.halatechnology.ae' }],
-        destination: 'https://halatechnology.ae/website-design-company-in-dubai',
-        permanent: true,
-      })),
       // ── www → non-www canonical redirect ──
       // Ensures all www.halatechnology.ae requests are permanently redirected
       // to halatechnology.ae, preventing "URL is not in property" in GSC.
+      //
+      // NOTE: in production Vercel's domain settings already redirect www →
+      // apex at the edge, BEFORE this app sees the request, so host-based
+      // rules here never fire for real www traffic (verified 2026-12-03: a
+      // www-specific rule placed above this one was bypassed). To change how
+      // www is handled, change the domain in the Vercel dashboard. Links we
+      // render avoid the www hop entirely via toCanonicalHref() in routes.ts.
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.halatechnology.ae' }],
         destination: 'https://halatechnology.ae/:path*',
         permanent: true,
       },
-      {
-        source: '/our-team',
-        destination: '/about',
+
+      // Every simple path alias (old URLs, renamed pages, legacy folder paths).
+      // Kept in src/lib/redirects.mjs so the blog link renderer uses the same
+      // list — edit redirects THERE, not here.
+      ...SITE_REDIRECTS.map(([source, destination]) => ({
+        source,
+        destination,
         permanent: true,
-      },
-      {
-        source: '/team',
-        destination: '/about',
-        permanent: true,
-      },
-      {
-        source: '/about-us',
-        destination: '/about',
-        permanent: true,
-      },
-      {
-        source: '/contact-us',
-        destination: '/contact',
-        permanent: true,
-      },
-      {
-        source: '/services',
-        destination: '/digital-marketing-services',
-        permanent: true,
-      },
-      {
-        source: '/marketing-services',
-        destination: '/best-digital-marketing-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/marketing',
-        destination: '/best-digital-marketing-services-in-dubai',
-        permanent: true,
-      },
+      })),
+
+      // Pattern rule: /services/<anything> → /<anything>
       {
         source: '/services/:path+',
         destination: '/:path+',
-        permanent: true,
-      },
-      // Redirect old internal paths to keyword-rich canonical slugs
-      {
-        source: '/branding',
-        destination: '/branding-services',
-        permanent: true,
-      },
-      {
-        source: '/branding/graphic-design',
-        destination: '/graphic-design-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/branding/video-editing',
-        destination: '/video-editing-services-dubai',
-        permanent: true,
-      },
-      {
-        source: '/branding/content-creation',
-        destination: '/content-creation-services',
-        permanent: true,
-      },
-      {
-        source: '/website-development',
-        destination: '/website-design-company-in-dubai',
-        permanent: true,
-      },
-      {
-        // Retired public URL (renamed 2026-12). 308 keeps its rankings and
-        // backlinks pointed at the new keyword URL.
-        source: '/web-development-services-in-dubai',
-        destination: '/website-design-company-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/digital-marketing',
-        destination: '/best-digital-marketing-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/seo',
-        destination: '/best-seo-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/smm',
-        destination: '/social-media-marketing-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/ppc',
-        destination: '/ppc-service-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/ai-agent',
-        destination: '/ai-agent-services',
-        permanent: true,
-      },
-      {
-        source: '/whatsapp-automation',
-        destination: '/whatsapp-automation-services',
-        permanent: true,
-      },
-      // Legacy URL redirects to prevent 404s
-      {
-        source: '/whatsapp-business-automation',
-        destination: '/whatsapp-automation-services',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        destination: '/blogs',
-        permanent: true,
-      },
-      {
-        source: '/blogs/SEO%20Consulting%20Services',
-        destination: '/blogs/seo-consulting-services',
-        permanent: true,
-      },
-      {
-        source: '/blogs/SEO Consulting Services',
-        destination: '/blogs/seo-consulting-services',
-        permanent: true,
-      },
-      {
-        source: '/blogs/seo%20agency%20dubai',
-        destination: '/blogs/seo-agency-dubai',
-        permanent: true,
-      },
-      {
-        source: '/blogs/seo agency dubai',
-        destination: '/blogs/seo-agency-dubai',
-        permanent: true,
-      },
-      {
-        source: '/case-study',
-        destination: '/case-studies',
-        permanent: true,
-      },
-      {
-        source: '/graphic-design-company-in-dubai',
-        destination: '/graphic-design-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/video-editing-services',
-        destination: '/video-editing-services-dubai',
-        permanent: true,
-      },
-      {
-        source: '/content-creation-marketing-agency',
-        destination: '/content-creation-services',
-        permanent: true,
-      },
-      {
-        source: '/website-development-agency',
-        destination: '/website-design-company-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/graphic-design',
-        destination: '/graphic-design-services-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/video-editing',
-        destination: '/video-editing-services-dubai',
-        permanent: true,
-      },
-      {
-        source: '/content-creation',
-        destination: '/content-creation-services',
-        permanent: true,
-      },
-      {
-        source: '/web-development',
-        destination: '/website-design-company-in-dubai',
-        permanent: true,
-      },
-      {
-        source: '/whatsapp',
-        destination: '/whatsapp-automation-services',
         permanent: true,
       },
     ];

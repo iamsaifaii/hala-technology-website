@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic';
 
 import JsonLd from '@/components/SEO/JsonLd';
 import { getSlugIndex } from '@/lib/blog-slugs';
+import { toCanonicalHref } from '@/lib/routes';
 import { client } from '@/sanity/lib/client';
 import { urlForImage } from '@/sanity/lib/image';
 import { postQuery, postByIdQuery, allPostSlugsQuery, postPathsQuery } from '@/sanity/lib/queries';
@@ -176,6 +177,10 @@ const ptComponents = {
       }
 
       if (isInternal) {
+        // Editors link to legacy paths (/seo, /website-development, the
+        // retired /web-development-services-in-dubai, …). Render them straight
+        // to the canonical URL so crawlers never spend a redirect hop on them.
+        targetHref = toCanonicalHref(targetHref);
         return (
           <Link
             href={targetHref}

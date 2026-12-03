@@ -20,6 +20,8 @@
  *         default baseUrl = http://localhost:3100
  */
 
+import { SITE_REDIRECTS } from '../src/lib/redirects.mjs';
+
 const BASE = process.argv[2] || 'http://localhost:3100';
 
 /** Canonical URLs — must be 200 with zero redirects. */
@@ -48,23 +50,13 @@ const CANONICAL = [
   '/cookie-policy',
 ];
 
-/** Legacy folder paths — must still redirect (3xx) for old backlinks. */
-const LEGACY_REDIRECTS = [
-  '/web-development-services-in-dubai',
-  '/web-development',
-  '/website-development-agency',
-  '/seo',
-  '/smm',
-  '/ppc',
-  '/branding',
-  '/digital-marketing',
-  '/website-development',
-  '/ai-agent',
-  '/whatsapp-automation',
-  '/branding/graphic-design',
-  '/branding/video-editing',
-  '/branding/content-creation',
-];
+/**
+ * Every alias path, from the same list next.config.mjs and the blog link
+ * renderer use. Each must redirect in exactly ONE hop to a page that returns
+ * 200 — a chain here means a destination in redirects.mjs points at another
+ * alias instead of a final URL.
+ */
+const LEGACY_REDIRECTS = SITE_REDIRECTS;
 
 async function head(path) {
   const res = await fetch(BASE + path, { redirect: 'manual' });
@@ -87,11 +79,24 @@ for (const p of CANONICAL) {
   else fail(`${p} -> ${status}${location ? ' -> ' + location : ''} (expected 200)`);
 }
 
-console.log('\n2. Legacy paths still redirect (for existing backlinks)');
-for (const p of LEGACY_REDIRECTS) {
-  const { status, location } = await head(p);
-  if (status >= 300 && status < 400 && location) pass(`${p} -> ${status} -> ${location}`);
-  else fail(`${p} -> ${status} (expected a 3xx redirect)`);
+console.log('\n2. Every alias redirects in exactly one hop to a live page');
+for (const [from, to] of LEGACY_REDIRECTS) {
+  // Some aliases are stored already percent-encoded (e.g. '%20'); encoding
+  // those again would test a URL nobody requests.
+  const alreadyEncoded = /%[0-9a-f]{2}/i.test(from);
+  const { status, location } = await head(alreadyEncoded ? from : encodeURI(from));
+  if (!(status >= 300 && status < 400 && location)) {
+    fail(`${from} -> ${status} (expected a 3xx redirect)`);
+    continue;
+  }
+  const target = new URL(location, BASE);
+  if (decodeURI(target.pathname) !== to) {
+    fail(`${from} -> ${location} (expected ${to})`);
+    continue;
+  }
+  const final = await fetch(new URL(target.pathname, BASE), { redirect: 'manual' });
+  if (final.status === 200) pass(`${from} -> ${status} -> ${to} (1 hop)`);
+  else fail(`${from} -> ${to} -> ${final.status} (destination must be a final 200, not another hop)`);
 }
 
 console.log('\n3. Unknown root slug still 404s');

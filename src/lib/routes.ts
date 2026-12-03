@@ -18,6 +18,8 @@
  * Always link to ROUTES.* — never to the folder path. The redirects stay in
  * place for old external backlinks, but nothing we control should rely on them.
  */
+import { SITE_REDIRECTS } from './redirects.mjs';
+
 export const ROUTES = {
   home: '/',
   about: '/about',
@@ -46,22 +48,34 @@ export const ROUTES = {
 } as const;
 
 /**
- * Legacy folder path -> canonical URL. Kept so the mapping is auditable in one
- * place and so a lint/test can assert no component links to a legacy path.
+ * Every alias path -> its canonical URL (keys lowercased).
+ *
+ * Built from SITE_REDIRECTS in redirects.mjs — the SAME list next.config.mjs
+ * turns into 308 redirects — so the site's redirects and the links we render
+ * can never disagree. Rename a page by editing redirects.mjs only.
  */
-export const LEGACY_PATH_TO_CANONICAL: Record<string, string> = {
-  '/branding': ROUTES.branding,
-  '/branding/graphic-design': ROUTES.graphicDesign,
-  '/branding/video-editing': ROUTES.videoEditing,
-  '/branding/content-creation': ROUTES.contentCreation,
-  '/website-development': ROUTES.websiteDevelopment,
-  '/digital-marketing': ROUTES.digitalMarketing,
-  '/seo': ROUTES.seo,
-  '/smm': ROUTES.smm,
-  '/ppc': ROUTES.ppc,
-  '/ai-agent': ROUTES.aiAgent,
-  '/whatsapp-automation': ROUTES.whatsappAutomation,
-};
+export const LEGACY_PATH_TO_CANONICAL: Readonly<Record<string, string>> = Object.freeze(
+  Object.fromEntries(SITE_REDIRECTS.map(([from, to]) => [from.toLowerCase(), to])),
+);
+
+/**
+ * Map an internal href to its canonical form, keeping any ?query or #hash.
+ *
+ * Used when rendering links we do not control the text of — chiefly links
+ * typed into Sanity blog posts, which point at legacy paths (/seo,
+ * /website-development, /web-development-services-in-dubai, …). Without this
+ * every one of them costs Googlebot a redirect hop; with it they render
+ * straight to the canonical URL.
+ */
+export function toCanonicalHref(href: string): string {
+  const match = href.match(/^([^?#]*)(.*)$/);
+  if (!match) return href;
+  const [, rawPath, suffix] = match;
+  // Ignore a trailing slash so "/seo/" maps the same as "/seo".
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  const canonical = LEGACY_PATH_TO_CANONICAL[path.toLowerCase()];
+  return canonical ? `${canonical}${suffix}` : href;
+}
 
 /** Canonical origin. No `www` — the www host 301s to the apex domain. */
 export const SITE_ORIGIN = 'https://halatechnology.ae';
