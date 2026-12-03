@@ -21,7 +21,7 @@ export default function TrustedSection() {
           </p>
           
           <p className="font-jakarta text-base sm:text-lg text-[#555555] leading-relaxed mb-10">
-            We study your services, target audience and industry positioning first, then build a website structure that communicates your strengths and gives you the flexibility to grow.
+            We study your services, target audience and industry positioning first, then build a website structure that communicates your strengths and gives you the flexibility to grow. Our Website Design Company in Dubai services include custom and corporate website design, eCommerce stores, WordPress development, landing pages and website redesigns.
           </p>
 
           <Link href="/contact" className="inline-flex items-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.98] transition-all duration-200 text-white font-jakarta font-semibold text-base px-8 py-4 rounded-xl w-fit">

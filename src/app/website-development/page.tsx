@@ -20,10 +20,11 @@ const ContactCTA = dynamic(() => import('@/components/Home/ContactCTA/ContactCTA
 const LatestBlogsSection = dynamic(() => import('@/components/Blogs/LatestBlogsSection'));
 
 export const metadata: Metadata = {
-  title: 'Web Development Services in Dubai | Hala Technology',
+  title: 'Website Design Company in Dubai | Hala Technology',
   description:
-    'Build a fast, modern website with web development services in Dubai. Hala Technology creates custom, responsive and conversion-focused websites.',
+    'Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers.',
   keywords: [
+    'website design company in dubai',
     'web development services in dubai',
     'web development dubai',
     'website design dubai',
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
     'responsive web design dubai',
   ],
   openGraph: {
-    title: 'Web Development Services in Dubai | Hala Technology',
+    title: 'Website Design Company in Dubai | Hala Technology',
     description:
-      'Build a fast, modern website with web development services in Dubai. Hala Technology creates custom, responsive and conversion-focused websites.',
+      'Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers.',
     url: 'https://halatechnology.ae/web-development-services-in-dubai',
     images: [
       {
@@ -42,15 +43,15 @@ export const metadata: Metadata = {
         secureUrl: 'https://halatechnology.ae/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Web Development Services in Dubai - Hala Technology',
+        alt: 'Website Design Company in Dubai - Hala Technology',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Development Services in Dubai | Hala Technology',
+    title: 'Website Design Company in Dubai | Hala Technology',
     description:
-      'Build a fast, modern website with web development services in Dubai. Hala Technology creates custom, responsive and conversion-focused websites.',
+      'Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers.',
     images: ['https://halatechnology.ae/og-image.png'],
   },
   alternates: {
@@ -62,10 +63,10 @@ export default function WebsiteDevelopmentPage() {
   return (
     <div className="font-jakarta bg-[#111111] text-[#111] overflow-x-hidden min-h-screen flex flex-col">
       <ServiceSchema
-        name="Web Development Services in Dubai"
-        description="Build a fast, modern website with web development services in Dubai. Hala Technology creates custom, responsive and conversion-focused websites."
+        name="Website Design & Development in Dubai"
+        description="Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers."
         url="https://halatechnology.ae/web-development-services-in-dubai"
-        serviceType="Web Development Services"
+        serviceType="Website Design and Development"
       />
       <Navbar />
       <main className="flex-grow w-full">

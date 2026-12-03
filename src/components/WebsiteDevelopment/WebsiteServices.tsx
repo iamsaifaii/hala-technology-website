@@ -10,7 +10,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { ElementType } from 'react';
 
 // ─── Types ────────────────────────────────────────────
@@ -172,33 +172,34 @@ export default function WebsiteServices() {
                             )}
                           </div>
 
-                          {/* Accordion Body */}
-                          <AnimatePresence>
-                            {isActive && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                                className="overflow-hidden"
-                              >
-                                <div className="pt-3 pb-1 flex flex-col gap-4">
-                                  <p className="text-white/80 text-[13px] md:text-[14px] leading-relaxed font-medium">
-                                    {service.description}
-                                  </p>
-                                  {service.href && (
-                                    <Link 
-                                      href={service.href || "#"} 
-                                      className="inline-flex items-center gap-2 text-[12px] font-bold text-[#007FFF] hover:text-white transition-colors self-start"
-                                      onClick={(e) => e.stopPropagation()}
-                                    >
-                                      Explore More <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
-                                    </Link>
-                                  )}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
+                          {/* Accordion Body — ALWAYS rendered, collapsed to height 0
+                              when closed. It used to mount only when opened, so
+                              none of these descriptions were in the HTML that
+                              Google and SEO tools read (crawlers don't click).
+                              initial={false} means the server HTML is already
+                              collapsed, so there is no flash on load. */}
+                          <motion.div
+                            initial={false}
+                            animate={{ height: isActive ? 'auto' : 0, opacity: isActive ? 1 : 0 }}
+                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pt-3 pb-1 flex flex-col gap-4">
+                              <p className="text-white/80 text-[13px] md:text-[14px] leading-relaxed font-medium">
+                                {service.description}
+                              </p>
+                              {service.href && (
+                                <Link
+                                  href={service.href || "#"}
+                                  className="inline-flex items-center gap-2 text-[12px] font-bold text-[#007FFF] hover:text-white transition-colors self-start"
+                                  onClick={(e) => e.stopPropagation()}
+                                  tabIndex={isActive ? 0 : -1}
+                                >
+                                  Explore More <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                                </Link>
+                              )}
+                            </div>
+                          </motion.div>
                         </div>
                       );
                     })}

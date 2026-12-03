@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus, Minus, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -114,47 +114,60 @@ export default function WebDevFAQ() {
                   }`}
                   onClick={() => toggleFAQ(index)}
                 >
-                  <button
-                    type="button"
-                    className="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none"
+                  {/* Each question is a real <h3> wrapping the toggle button —
+                      the standard accessible accordion pattern. It also makes
+                      the questions count as subheadings for SEO tools, which a
+                      <span> inside a <button> never did. Only phrasing content
+                      (spans) inside the button, so the markup stays valid. */}
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      id={`webdev-faq-q-${index}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`webdev-faq-a-${index}`}
+                      className="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none"
+                    >
+                      <span className="flex items-center gap-4 pr-4">
+                        <span className={`font-jakarta text-xs md:text-sm font-semibold px-2.5 py-1 rounded-md transition-colors ${
+                          isOpen ? 'bg-[#007FFF] text-white' : 'bg-white text-[#111111] border border-[#e5e5e5]'
+                        }`}>
+                          {faq.number}
+                        </span>
+
+                        <span className={`font-jakarta text-base md:text-lg font-semibold transition-colors ${
+                          isOpen ? 'text-white' : 'text-[#111111]'
+                        }`}>
+                          {faq.question}
+                        </span>
+                      </span>
+
+                      <span className="shrink-0">
+                        {isOpen ? (
+                          <Minus className="w-5 h-5 text-white" />
+                        ) : (
+                          <Plus className="w-5 h-5 text-[#111111]" />
+                        )}
+                      </span>
+                    </button>
+                  </h3>
+
+                  {/* Answer — ALWAYS rendered, collapsed to height 0 when closed.
+                      It used to mount only when opened, so 9 of the 10 answers
+                      were missing from the HTML that crawlers and SEO tools
+                      read. initial={false} keeps the server HTML collapsed. */}
+                  <motion.div
+                    id={`webdev-faq-a-${index}`}
+                    role="region"
+                    aria-labelledby={`webdev-faq-q-${index}`}
+                    initial={false}
+                    animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
                   >
-                    <div className="flex items-center gap-4 pr-4">
-                      <span className={`font-jakarta text-xs md:text-sm font-semibold px-2.5 py-1 rounded-md transition-colors ${
-                        isOpen ? 'bg-[#007FFF] text-white' : 'bg-white text-[#111111] border border-[#e5e5e5]'
-                      }`}>
-                        {faq.number}
-                      </span>
-
-                      <span className={`font-jakarta text-base md:text-lg font-semibold transition-colors ${
-                        isOpen ? 'text-white' : 'text-[#111111]'
-                      }`}>
-                        {faq.question}
-                      </span>
+                    <div className="px-6 pb-6 pt-1 font-jakarta text-xs sm:text-sm md:text-base text-[#CCCCCC] leading-relaxed pl-16">
+                      {faq.answer}
                     </div>
-
-                    <div className="shrink-0">
-                      {isOpen ? (
-                        <Minus className="w-5 h-5 text-white" />
-                      ) : (
-                        <Plus className="w-5 h-5 text-[#111111]" />
-                      )}
-                    </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <div className="px-6 pb-6 pt-1 font-jakarta text-xs sm:text-sm md:text-base text-[#CCCCCC] leading-relaxed pl-16">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  </motion.div>
                 </div>
               );
             })}

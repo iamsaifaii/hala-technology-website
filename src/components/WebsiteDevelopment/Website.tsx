@@ -79,7 +79,7 @@ export default function Website() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/hero-images/webdevheropagee.png"
-            alt="Web Development Background"
+            alt="Website design company in Dubai - Hala Technology"
             fill
             className="object-cover object-center"
             priority
@@ -92,14 +92,15 @@ export default function Website() {
         <div className="relative z-10 flex flex-col justify-center flex-1 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20 xl:px-28 pt-24 pb-10">
 
           {/* Headline */}
+          {/* The H1 must stay ONE unbroken text node. SEO keyword tools match the
+              phrase in the HTML source, and splitting it with <br>/<span> (as
+              the previous two-line markup did) hid it from them. The two-line
+              look comes from an em-based max-width instead, which scales with
+              the font size so the break falls after "Design" at every size. */}
           <h1 className="font-jakarta font-bold text-white tracking-tight leading-[1.05] mb-6 sm:mb-8
             text-[30px] xs:text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] xl:text-[72px]
-            max-w-[100%] sm:max-w-[600px] lg:max-w-[700px] pr-4 sm:pr-0">
-            Website Design{' '}
-            <br className="hidden sm:block" />
-            <span className="text-white inline-block sm:whitespace-nowrap">
-              Company in Dubai
-            </span>
+            max-w-[9.6em] pr-4 sm:pr-0">
+            Website Design Company in Dubai
           </h1>
 
           {/* Description */}

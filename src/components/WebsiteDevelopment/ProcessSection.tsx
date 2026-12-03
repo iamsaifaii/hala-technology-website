@@ -113,12 +113,17 @@ export default function ProcessSection() {
 
         {/* Step Navigation Bar */}
         <div className="w-full overflow-x-auto pb-3 mb-8 no-scrollbar scroll-smooth">
-          <div className="flex items-center justify-start md:justify-center gap-2 min-w-max px-1">
+          <div role="tablist" aria-label="Website development process" className="flex items-center justify-start md:justify-center gap-2 min-w-max px-1">
             {processSteps.map((item, index) => {
               const isActive = index === activeStepIndex;
               return (
                 <button
                   key={item.step}
+                  type="button"
+                  role="tab"
+                  id={`process-tab-${index}`}
+                  aria-selected={isActive}
+                  aria-controls={`process-panel-${index}`}
                   onClick={() => setActiveStepIndex(index)}
                   className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
                     isActive
@@ -138,52 +143,75 @@ export default function ProcessSection() {
 
         {/* Split Card Featured Showcase */}
         <div className="w-full rounded-[20px] sm:rounded-[32px] border border-[#E5E5E5] overflow-hidden bg-white shadow-xl">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStepIndex}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-2 min-h-[400px]"
-            >
-              {/* Left Side: Dark Card */}
-              <div className="bg-[#111111] text-white p-5 sm:p-8 lg:p-14 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-4 sm:mb-6">
-                    <span className="w-2 h-2 rounded-full bg-[#007FFF]" />
-                    <span className="text-[11px] sm:text-xs font-bold tracking-widest text-white/70 uppercase">
-                      {activeStep.tag}
-                    </span>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[400px]">
 
-                  <h3 className="font-jakarta font-bold text-xl sm:text-3xl lg:text-4xl text-white mb-3 sm:mb-5 leading-tight">
-                    {activeStep.title}
-                  </h3>
+              {/* Left Side: Dark Card.
+                  EVERY step is rendered here, stacked in one grid cell, with
+                  only the active one visible. Previously only the active step
+                  was in the DOM, so 4 of the 5 step descriptions never reached
+                  the HTML that crawlers and SEO tools read. Stacking also pins
+                  the card to the tallest step, so it no longer jumps in height
+                  when switching tabs. */}
+              <div className="bg-[#111111] text-white p-5 sm:p-8 lg:p-14 grid">
+                {processSteps.map((step, index) => {
+                  const isActive = index === activeStepIndex;
+                  return (
+                    <div
+                      key={step.step}
+                      id={`process-panel-${index}`}
+                      role="tabpanel"
+                      aria-labelledby={`process-tab-${index}`}
+                      aria-hidden={!isActive}
+                      className={`[grid-area:1/1] flex flex-col justify-between transition-[opacity,visibility] duration-300 ${
+                        isActive ? 'opacity-100 visible' : 'opacity-0 invisible'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 mb-4 sm:mb-6">
+                          <span className="w-2 h-2 rounded-full bg-[#007FFF]" />
+                          <span className="text-[11px] sm:text-xs font-bold tracking-widest text-white/70 uppercase">
+                            {step.tag}
+                          </span>
+                        </div>
 
-                  <p className="text-white/80 font-jakarta text-xs sm:text-base leading-relaxed mb-6 sm:mb-8">
-                    {activeStep.description}
-                  </p>
-                </div>
+                        <h3 className="font-jakarta font-bold text-xl sm:text-3xl lg:text-4xl text-white mb-3 sm:mb-5 leading-tight">
+                          {step.title}
+                        </h3>
 
-                {/* Key Deliverables Checkmarks */}
-                <div className="pt-4 sm:pt-6 border-t border-white/10">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#007FFF] uppercase tracking-wider block mb-2 sm:mb-3">
-                    Key Deliverables:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                    {activeStep.highlights.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-white/90 font-medium">
-                        <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#007FFF] shrink-0" />
-                        <span>{item}</span>
+                        <p className="text-white/80 font-jakarta text-xs sm:text-base leading-relaxed mb-6 sm:mb-8">
+                          {step.description}
+                        </p>
                       </div>
-                    ))}
-                  </div>
-                </div>
+
+                      {/* Key Deliverables Checkmarks */}
+                      <div className="pt-4 sm:pt-6 border-t border-white/10">
+                        <span className="text-[11px] sm:text-xs font-bold text-[#007FFF] uppercase tracking-wider block mb-2 sm:mb-3">
+                          Key Deliverables:
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                          {step.highlights.map((item, idx) => (
+                            <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-white/90 font-medium">
+                              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#007FFF] shrink-0" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Right Side: Brand Blue Card */}
-              <div className="bg-[#007FFF] text-white p-5 sm:p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+              {/* Right Side: Brand Blue Card (decorative, active step only) */}
+              <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStepIndex}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="bg-[#007FFF] text-white p-5 sm:p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden"
+              >
                 <div>
                   <div className="flex items-center gap-2 mb-4 sm:mb-6">
                     <span className="w-2 h-2 rounded-full bg-white" />
@@ -224,13 +252,13 @@ export default function ProcessSection() {
                   <div className="flex items-center justify-between pt-2.5 sm:pt-3 border-t border-[#EEEEEE] text-[10px] sm:text-[11px] text-[#777777] font-semibold">
                     <span>STATUS: ACTIVE</span>
                     <span className="text-[#007FFF] flex items-center gap-1 font-bold">
-                      Step {activeStepIndex + 1} of 6 <ArrowRight className="w-3 h-3" />
+                      Step {activeStepIndex + 1} of {processSteps.length} <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+              </AnimatePresence>
+          </div>
         </div>
 
       </div>
