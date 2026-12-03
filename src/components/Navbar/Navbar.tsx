@@ -40,7 +40,7 @@ const SERVICES: ServiceItem[] = [
     Icon: LayoutTemplate, 
     title: 'Web Development', 
     desc: 'Fast, modern, and responsive websites',
-    href: '/web-development-services-in-dubai'
+    href: '/website-design-company-in-dubai'
   },
   { 
     Icon: BarChart3, 

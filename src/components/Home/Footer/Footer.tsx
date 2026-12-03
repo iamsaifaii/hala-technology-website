@@ -54,7 +54,7 @@ const footerColumns = [
     header: 'SERVICES',
     links: [
       { name: 'Branding', href: '/branding-services' },
-      { name: 'Web Development', href: '/web-development-services-in-dubai' },
+      { name: 'Web Development', href: '/website-design-company-in-dubai' },
       { name: 'Digital Marketing', href: '/best-digital-marketing-services-in-dubai' },
       { name: 'AI Agent', href: '/ai-agent-services' },
       { name: 'SEO', href: '/best-seo-services-in-dubai' },

@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/graphic-design-services-in-dubai', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/video-editing-services-dubai', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/content-creation-services', priority: 0.8, changeFrequency: 'monthly' as const },
-    { url: '/web-development-services-in-dubai', priority: 0.9, changeFrequency: 'monthly' as const },
+    { url: '/website-design-company-in-dubai', priority: 0.9, changeFrequency: 'monthly' as const },
     { url: '/best-digital-marketing-services-in-dubai', priority: 0.9, changeFrequency: 'monthly' as const },
     { url: '/digital-marketing-services', priority: 0.9, changeFrequency: 'monthly' as const },
     { url: '/best-seo-services-in-dubai', priority: 0.9, changeFrequency: 'monthly' as const },

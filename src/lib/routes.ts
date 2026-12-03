@@ -32,7 +32,7 @@ export const ROUTES = {
   graphicDesign: '/graphic-design-services-in-dubai',
   videoEditing: '/video-editing-services-dubai',
   contentCreation: '/content-creation-services',
-  websiteDevelopment: '/web-development-services-in-dubai',
+  websiteDevelopment: '/website-design-company-in-dubai',
   digitalMarketing: '/best-digital-marketing-services-in-dubai',
   seo: '/best-seo-services-in-dubai',
   smm: '/social-media-marketing-services-in-dubai',

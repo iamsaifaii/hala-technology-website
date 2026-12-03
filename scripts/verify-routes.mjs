@@ -35,7 +35,7 @@ const CANONICAL = [
   '/graphic-design-services-in-dubai',
   '/video-editing-services-dubai',
   '/content-creation-services',
-  '/web-development-services-in-dubai',
+  '/website-design-company-in-dubai',
   '/best-digital-marketing-services-in-dubai',
   '/digital-marketing-services',
   '/best-seo-services-in-dubai',
@@ -50,6 +50,9 @@ const CANONICAL = [
 
 /** Legacy folder paths — must still redirect (3xx) for old backlinks. */
 const LEGACY_REDIRECTS = [
+  '/web-development-services-in-dubai',
+  '/web-development',
+  '/website-development-agency',
   '/seo',
   '/smm',
   '/ppc',

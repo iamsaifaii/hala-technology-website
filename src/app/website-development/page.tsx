@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Website Design Company in Dubai | Hala Technology',
     description:
       'Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers.',
-    url: 'https://halatechnology.ae/web-development-services-in-dubai',
+    url: 'https://halatechnology.ae/website-design-company-in-dubai',
     images: [
       {
         url: 'https://halatechnology.ae/og-image.png',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     images: ['https://halatechnology.ae/og-image.png'],
   },
   alternates: {
-    canonical: 'https://halatechnology.ae/web-development-services-in-dubai',
+    canonical: 'https://halatechnology.ae/website-design-company-in-dubai',
   },
 };
 
@@ -65,7 +65,7 @@ export default function WebsiteDevelopmentPage() {
       <ServiceSchema
         name="Website Design & Development in Dubai"
         description="Hala Technology is a Website Design Company in Dubai building custom, responsive and SEO-friendly websites that turn visitors into customers."
-        url="https://halatechnology.ae/web-development-services-in-dubai"
+        url="https://halatechnology.ae/website-design-company-in-dubai"
         serviceType="Website Design and Development"
       />
       <Navbar />

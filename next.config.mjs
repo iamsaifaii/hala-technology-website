@@ -171,6 +171,22 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ── Website design page: retired URLs, ONE hop from www as well ──
+      // Rules are matched in order, so these must sit ABOVE the generic
+      // www → non-www rule below. Without them, a www link to an old URL —
+      // which is exactly what the CMS blog posts contain — would chain:
+      //   www/old → apex/old → apex/website-design-company-in-dubai
+      ...[
+        '/web-development-services-in-dubai',
+        '/website-development',
+        '/web-development',
+        '/website-development-agency',
+      ].map((source) => ({
+        source,
+        has: [{ type: 'host', value: 'www.halatechnology.ae' }],
+        destination: 'https://halatechnology.ae/website-design-company-in-dubai',
+        permanent: true,
+      })),
       // ── www → non-www canonical redirect ──
       // Ensures all www.halatechnology.ae requests are permanently redirected
       // to halatechnology.ae, preventing "URL is not in property" in GSC.
@@ -243,7 +259,14 @@ const nextConfig = {
       },
       {
         source: '/website-development',
-        destination: '/web-development-services-in-dubai',
+        destination: '/website-design-company-in-dubai',
+        permanent: true,
+      },
+      {
+        // Retired public URL (renamed 2026-12). 308 keeps its rankings and
+        // backlinks pointed at the new keyword URL.
+        source: '/web-development-services-in-dubai',
+        destination: '/website-design-company-in-dubai',
         permanent: true,
       },
       {
@@ -329,7 +352,7 @@ const nextConfig = {
       },
       {
         source: '/website-development-agency',
-        destination: '/web-development-services-in-dubai',
+        destination: '/website-design-company-in-dubai',
         permanent: true,
       },
       {
@@ -349,7 +372,7 @@ const nextConfig = {
       },
       {
         source: '/web-development',
-        destination: '/web-development-services-in-dubai',
+        destination: '/website-design-company-in-dubai',
         permanent: true,
       },
       {
@@ -378,7 +401,7 @@ const nextConfig = {
         destination: '/branding/content-creation',
       },
       {
-        source: '/web-development-services-in-dubai',
+        source: '/website-design-company-in-dubai',
         destination: '/website-development',
       },
       {

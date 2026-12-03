@@ -60,7 +60,7 @@ const categories: ServiceCategory[] = [
         id: 'web-development',
         title: 'Web Development',
         description: 'Looking for professional web development services in Dubai that deliver results? At Hala Technology, we design and develop websites that don’t just look good they perform, convert, and scale with your business. From custom websites to eCommerce Platforms, our expert developers combine creativity, strategy, and the latest technology to give your brand a strong online presence.',
-        href: '/web-development-services-in-dubai'
+        href: '/website-design-company-in-dubai'
       },
       {
         id: 'graphic-designing',
@@ -124,7 +124,7 @@ function ServicesComponent() {
                     </h3>
                     <div className="flex items-center gap-2">
                       <Link 
-                        href={catIndex === 0 ? '/best-digital-marketing-services-in-dubai' : '/web-development-services-in-dubai'}
+                        href={catIndex === 0 ? '/best-digital-marketing-services-in-dubai' : '/website-design-company-in-dubai'}
                         className="w-8 h-8 rounded-full border border-[#d5d5d5] flex items-center justify-center bg-white transition-colors hover:border-[#007FFF] group cursor-pointer no-underline"
                         title={`Explore ${category.title}`}
                       >
