@@ -29,74 +29,64 @@ interface ServiceCategory {
 
 const categories: ServiceCategory[] = [
   {
-    title: 'Design & Experience',
+    title: 'Website Design Services',
     icon: MonitorSmartphone,
     services: [
       {
-        id: 'create-and-customize',
-        title: 'Create and Customize Website Design',
-        description: 'We design and update websites that reflect your brand. Our custom sites are responsive, user-friendly, and work seamlessly across all devices. Whether you’re starting from scratch or upgrading an existing site, we help you build a fast, functional online presence.'
+        id: 'custom-website-design',
+        title: 'Custom Website Design',
+        description: 'Original website layouts developed around your brand identity, business objectives and customer expectations.'
       },
       {
-        id: 'engaging-mobile-ready',
-        title: 'Engaging, Mobile-Ready Design',
-        description: 'We build websites that not only look good but also work perfectly on computers, tablets, and phones. Every site we create is easy to use, works on all devices, and is designed to give every visitor a smooth experience. This will help your business grow online.'
+        id: 'corporate-website-design',
+        title: 'Corporate Website Design',
+        description: 'Professional websites that communicate your company information, expertise, services and business credibility.'
       },
       {
-        id: 'ecommerce-growth',
-        title: 'E-Commerce Growth',
-        description: 'We build online stores that engage customers and make it easy for them to check out, no matter which platform you choose: Woocommerce, Shopify, or Magento. We help you boost your sales and make shopping easy by giving you eye-catching designs, simple navigation, and fast performance.'
+        id: 'business-website-development',
+        title: 'Business Website Development',
+        description: 'Functional websites designed to showcase your offerings and generate customer enquiries.'
       },
       {
-        id: 'pwa-technology',
-        title: 'Progressive Web Apps (PWA) Technology',
-        description: 'We build web apps that are fast, work offline, and feel like mobile apps. These apps open quickly, look great, and work even with low internet. At Hala, we make sure your users always get a smooth and modern experience, no matter where they are.'
+        id: 'landing-page-design',
+        title: 'Landing Page Design',
+        description: 'Purpose-driven landing pages built for advertising campaigns, lead generation and specific services.'
       },
       {
-        id: 'multilingual-website',
-        title: 'Multilingual Website Development',
-        description: 'When English isn’t enough, we provide Italian, Arabic, or any language your market needs. Hala technologies adjusts hreflang tags and regional keywords so every audience feels the site was created just for them.'
-      },
-      {
-        id: 'website-exodus-redesign',
-        title: 'Website Exodus & Redesign',
-        description: 'We move tired sites onto a modern stack, transferring every asset without breaking links. Hala adds a fresh, crisp design, all while keeping the old address live so visitors never notice the change.'
+        id: 'website-redesign',
+        title: 'Website Redesign',
+        description: 'Strategic improvements to outdated websites, including visual presentation, navigation and technical performance.'
       }
     ]
   },
   {
-    title: 'Engineering & Performance',
+    title: 'Development Capabilities',
     icon: Code,
     services: [
       {
-        id: 'cms-implementation',
-        title: 'Implementation and Integration of CMS',
-        description: 'With WordPress, Joomla, or a custom CMS, you can easily update text, images, and products without touching code. Hala designs the dashboard around your workflow, so managing and editing your site feels natural. Even if you’re not tech-savvy, updating content is quick, simple, and completely hassle-free.'
+        id: 'custom-website-development',
+        title: 'Custom Website Development',
+        description: 'Websites built to your specific requirements, with customised layouts, functionality and integrations planned around your business model rather than a predefined structure.'
       },
       {
-        id: 'speed-performance-upgrading',
-        title: 'Speed & Performance upgrading',
-        description: 'We make websites faster by using smart tools and optimized code. Fast-loading pages help users stay longer and improve your site’s ranking on search engines. At Hala, we make sure your website runs smoothly every time.'
+        id: 'wordpress-website-development',
+        title: 'WordPress Website Development',
+        description: 'Flexible WordPress websites with customised designs, organised page structures and convenient content management, so you can manage pages and functionality yourself.'
       },
       {
-        id: 'seo-friendly-coding',
-        title: 'SEO-Friendly Coding & Framework',
-        description: 'We create websites with smart structure and optimized code so that search engines can easily find and rank them. Our designs make it easy for visitors to browse your site, which helps your business grow and your online presence.'
+        id: 'ecommerce-website-development',
+        title: 'eCommerce Website Development',
+        description: 'Conversion-focused online stores with organised product categories, product management, shopping cart functionality, payment integration and checkout optimisation.'
       },
       {
-        id: 'api-development',
-        title: 'API Development & Integration',
-        description: 'Need your shop plugin to notify your CRM instantly? Or a payment gateway ready on launch day? Hala connects APIs so services work together, data flows, and users don’t notice a thing.'
+        id: 'responsive-mobile-first',
+        title: 'Responsive & Mobile-First Development',
+        description: 'Layouts that adapt to every screen size, whether on a smartphone, tablet, laptop or desktop, without compromising functionality or visual quality.'
       },
       {
-        id: 'security-alignment',
-        title: 'Security & Alignment',
-        description: 'Passwords aren’t enough. We use SSL, encrypt data, and follow GDPR rules. This strong security not only blocks intruders but also tells your visitors, ‘Your data is safe here.'
-      },
-      {
-        id: 'website-management',
-        title: 'Website Management & Support',
-        description: 'At Hala, we keep your website secure and running smoothly with updates, fixes, and security checks. Plus, we handle all tech tasks so you can focus on your business. Our support team is always ready to assist.'
+        id: 'performance-optimisation',
+        title: 'Performance & Technical Optimisation',
+        description: 'Image optimisation, efficient code implementation, caching compatibility and other improvements that support faster loading and better usability.'
       }
     ]
   }
@@ -117,14 +107,14 @@ export default function WebsiteServices() {
         {/* Top Section */}
         <div className="flex flex-col items-center justify-center text-center mb-16 md:mb-20">
           <div className="bg-[#007FFF] text-white px-5 py-2 rounded-full text-sm font-semibold mb-8 shadow-sm">
-            Web Design UAE
+            Web Development UAE
           </div>
           <h2 className="font-jakarta font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.05] tracking-tight mb-6 text-[#111111]">
-            Transforming Ideas Into <br className="hidden sm:block" />
-            <span className="font-jakarta pr-2">Powerful Websites.</span>
+            Scalable Digital Platforms <br className="hidden sm:block" />
+            <span className="font-jakarta pr-2">for Growing Businesses.</span>
           </h2>
           <p className="text-lg md:text-xl text-[#555555] font-medium max-w-xl">
-            We design, develop, and launch high-performing websites that drive business growth.
+            As an experienced web development agency in UAE, we build secure, responsive and scalable websites that are easy to navigate, manage and expand.
           </p>
         </div>
 

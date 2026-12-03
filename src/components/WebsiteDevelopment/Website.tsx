@@ -95,22 +95,22 @@ export default function Website() {
           <h1 className="font-jakarta font-bold text-white tracking-tight leading-[1.05] mb-6 sm:mb-8
             text-[30px] xs:text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] xl:text-[72px]
             max-w-[100%] sm:max-w-[600px] lg:max-w-[700px] pr-4 sm:pr-0">
-            We Build Websites{' '}
+            Website Design{' '}
             <br className="hidden sm:block" />
             <span className="text-white inline-block sm:whitespace-nowrap">
-              That Convert Visitors.
+              Company in Dubai
             </span>
           </h1>
 
           {/* Description */}
           <p className="font-jakarta text-white/70 text-[15px] sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 max-w-[380px] sm:max-w-[420px] font-semibold">
-            Strategy Design Speed Combined to build websites that actually perform.
+            Delivering high-performance business websites.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-2 max-w-[280px] sm:max-w-none">
             <Link
-              href="/work"
+              href="/case-studies"
               className="inline-flex items-center justify-center font-jakarta font-semibold text-[14px] sm:text-[15px] text-white border border-white/50 hover:border-white hover:bg-white/10 backdrop-blur-sm px-6 py-3.5 sm:py-3 rounded-full transition-all duration-200 text-center"
             >
               See Our Works
@@ -148,10 +148,10 @@ export default function Website() {
       <section className="relative bg-[#111111] z-20 rounded-t-[40px] md:rounded-t-[60px] -mt-8 md:-mt-12 pt-10 pb-12 md:pt-16 md:pb-16 px-6 flex flex-col items-center">
         <div className="max-w-[900px] text-center relative z-30">
           <p className="font-jakarta text-xl md:text-2xl lg:text-3xl leading-[1.6] md:leading-[1.7] mb-10 md:mb-14 text-[#E8E6E1]">
-            At Hala Technology we don&apos;t just build websites we craft powerful digital experiences that drive real business growth. As Dubai&apos;s trusted web design agency we combine modern technology with bold purposeful design to create solutions that don&apos;t just compete they lead.
+            Your website is often the first interaction potential customers have with your business. Hala Technology is a professional Website Design Company in Dubai, combining modern aesthetics, intuitive navigation, technical performance and search engine-friendly structures to present your business with clarity, credibility and confidence.
           </p>
           <p className="font-jakarta text-lg md:text-xl lg:text-2xl leading-[1.6] mb-12 md:mb-16 text-[#E8E6E1]/80">
-            From startups to established enterprises UAE&apos;s most ambitious brands trust us to deliver results across every industry. Your website isn&apos;t just a digital business card it&apos;s your hardest working salesperson open 24/7 building trust and closing deals while you sleep.
+            From corporate websites and service-based platforms to customised business portals and eCommerce stores, we build around your brand, audience and commercial goals &mdash; creating a platform that attracts the right audience and turns visitors into potential customers.
           </p>
           <Link href="/contact" className="inline-block bg-[#222222] hover:bg-[#333333] transition-colors duration-300 text-white font-jakarta font-semibold text-[14px] md:text-[15px] px-8 py-4 rounded-md shadow-md border border-[#333333]">
             Start Your Project

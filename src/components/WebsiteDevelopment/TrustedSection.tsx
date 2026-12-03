@@ -13,15 +13,15 @@ export default function TrustedSection() {
         {/* Text Content */}
         <div className="flex-1 text-left flex flex-col items-start max-w-2xl lg:max-w-none">
           <h2 className="font-jakarta text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] leading-[1.2] mb-6">
-            Web Design That Works as Hard as Your Business
+            Strategic Website Design That Puts Your Business First
           </h2>
           
           <p className="font-jakarta text-base sm:text-lg text-[#555555] leading-relaxed mb-6">
-            Your website should stand out just like your business does. We build responsive pages that perform seamlessly across every device helping you stay ahead of the competition. Every website we deliver runs smoothly offers a clean user experience and is optimized to rank higher in search results.
+            A successful business website should do more than display information. It should communicate your value proposition, establish trust and guide visitors towards meaningful actions &mdash; from the homepage layout to the placement of contact forms.
           </p>
           
           <p className="font-jakarta text-base sm:text-lg text-[#555555] leading-relaxed mb-10">
-            From the first discovery call to final launch our team works closely with you to understand your brand your audience and your goals ensuring every design decision is intentional informed and built to drive results.
+            We study your services, target audience and industry positioning first, then build a website structure that communicates your strengths and gives you the flexibility to grow.
           </p>
 
           <Link href="/contact" className="inline-flex items-center gap-2 bg-[#007FFF] hover:bg-[#0066CC] active:scale-[0.98] transition-all duration-200 text-white font-jakarta font-semibold text-base px-8 py-4 rounded-xl w-fit">

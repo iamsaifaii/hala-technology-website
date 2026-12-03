@@ -7,15 +7,15 @@ import { Search, Compass, Code2, LineChart, Rocket, CheckCircle2, ArrowRight } f
 const processSteps = [
   {
     step: '01',
-    title: 'Discovery & Strategy',
-    shortTitle: 'Discovery & Strategy',
+    title: 'Discovery & Business Requirements',
+    shortTitle: 'Discovery',
     tag: 'PHASE 01',
-    description: 'We begin by understanding your business, your goals, and your target audience. This phase involves competitor analysis, keyword research, and defining your website’s core objectives.',
+    description: 'We begin by understanding your business, target audience, services, competitors and website goals, so we can define the right website structure, features and development requirements.',
     highlights: [
-      'Business & Audience Analysis',
-      'Competitor Benchmarking',
-      'Technical Keyword Research',
-      'Core Objectives Definition'
+      'Business & Target Audience',
+      'Services & Competitors',
+      'Website Goals',
+      'Structure & Feature Requirements'
     ],
     icon: Search,
     mockupTitle: 'Strategic Blueprint',
@@ -23,15 +23,15 @@ const processSteps = [
   },
   {
     step: '02',
-    title: 'Design & Prototyping',
-    shortTitle: 'Design & Prototyping',
+    title: 'Website Strategy & Design Planning',
+    shortTitle: 'Strategy & Design',
     tag: 'PHASE 02',
-    description: 'Our creative team develops wireframes and high-fidelity mockups, presenting multiple design concepts for your review and feedback before development begins.',
+    description: 'We plan the navigation, page hierarchy, content sections and visual direction, then develop design concepts that reflect your brand while keeping the user experience consistent.',
     highlights: [
-      'Interactive Wireframes',
-      'High-Fidelity Figma Concepts',
-      'Brand Alignment & UI Kits',
-      'Client Review & Revisions'
+      'Navigation & Page Hierarchy',
+      'Content Sections',
+      'Visual Direction',
+      'Brand-Aligned Design Concepts'
     ],
     icon: Compass,
     mockupTitle: 'UI/UX Design Systems',
@@ -39,15 +39,15 @@ const processSteps = [
   },
   {
     step: '03',
-    title: 'Development & Testing',
-    shortTitle: 'Development & Testing',
+    title: 'Creative Design & Development',
+    shortTitle: 'Development',
     tag: 'PHASE 03',
-    description: 'Our developers bring the approved designs to life using clean, efficient code. Rigorous testing is conducted across all browsers and devices to ensure flawless functionality.',
+    description: 'Once the design direction is approved, we build the website, implement the required functionality and make sure the design translates effectively across different devices.',
     highlights: [
-      'Clean Modular Codebase',
-      'Cross-Browser & Device Audit',
-      'Fast Page Load Optimization',
-      'Interactive Component Build'
+      'Approved Design Direction',
+      'Website Build',
+      'Functionality Implementation',
+      'Cross-Device Consistency'
     ],
     icon: Code2,
     mockupTitle: 'Engineered Stack',
@@ -55,15 +55,15 @@ const processSteps = [
   },
   {
     step: '04',
-    title: 'SEO & Optimization',
-    shortTitle: 'SEO & Optimization',
+    title: 'Testing, SEO & Performance Optimisation',
+    shortTitle: 'Testing & SEO',
     tag: 'PHASE 04',
-    description: 'Before launch, we conduct a thorough SEO audit and implement on-page optimization to ensure your website is ready to rank on Google from day one.',
+    description: 'Before launch, we review functionality, responsiveness, navigation, forms and technical elements, and implement essential SEO foundations and performance improvements.',
     highlights: [
-      'On-Page Technical SEO',
-      'Meta Data & Schema Markup',
-      'Core Web Vitals Tuning',
-      'Sitemap & Indexing Setup'
+      'Functionality & Forms Review',
+      'Responsiveness & Navigation',
+      'Essential SEO Foundations',
+      'Performance Improvements'
     ],
     icon: LineChart,
     mockupTitle: 'Search Dominance',
@@ -71,35 +71,19 @@ const processSteps = [
   },
   {
     step: '05',
-    title: 'Launch & Support',
+    title: 'Website Launch & Ongoing Support',
     shortTitle: 'Launch & Support',
     tag: 'PHASE 05',
-    description: 'We manage a smooth, zero-downtime launch and provide ongoing support and maintenance to keep your website secure, fast, and up to date.',
+    description: 'Following final approval, we publish the website and support you with maintenance, updates and future improvements according to your requirements.',
     highlights: [
-      'Zero-Downtime Deployment',
-      'Domain & SSL Verification',
-      '24/7 Security Monitoring',
-      'Continuous Maintenance'
+      'Final Approval',
+      'Website Launch',
+      'Maintenance & Updates',
+      'Future Improvements'
     ],
     icon: Rocket,
     mockupTitle: 'Flawless Go-Live',
     mockupDetail: 'Managing cloud server deployment, SSL security, and live health checks.'
-  },
-  {
-    step: '06',
-    title: 'Delivery & Growth',
-    shortTitle: 'Delivery',
-    tag: 'PHASE 06',
-    description: 'After launch, we provide full project documentation, training (if required), and performance tracking reports. We continuously monitor analytics, user behavior, and conversion metrics to refine strategies and support long-term digital growth.',
-    highlights: [
-      'Full Project Documentation',
-      'Client Training & Handoff',
-      'Analytics & Behavior Tracking',
-      'Long-Term Conversion Strategy'
-    ],
-    icon: CheckCircle2,
-    mockupTitle: 'Post-Launch Insights',
-    mockupDetail: 'Tracking live metrics and conversion rates to maximize long-term business ROI.'
   }
 ];
 
@@ -117,13 +101,13 @@ export default function ProcessSection() {
             OUR PROCESS
           </span>
           <h2 className="font-jakarta font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-[#111111] tracking-tight leading-[1.15] mb-5">
-            A Structured Approach To{' '}
+            From Business Strategy{' '}
             <span className="font-jakarta text-[#111111]">
-              Digital Excellence
+              to Successful Launch
             </span>
           </h2>
           <p className="font-jakarta text-base sm:text-lg text-[#666666] font-medium leading-relaxed">
-            From initial strategy to final delivery, we follow a transparent and efficient 6-step workflow to ensure your website succeeds.
+            Every successful website begins with a clear plan. Our structured process keeps design, functionality and technical implementation aligned with your objectives.
           </p>
         </div>
 

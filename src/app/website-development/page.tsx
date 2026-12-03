@@ -9,6 +9,9 @@ import WebDesignGrowth from '@/components/WebsiteDevelopment/WebDesignGrowth';
 import ProcessSection from '@/components/WebsiteDevelopment/ProcessSection';
 import Testimonials from '@/components/Home/Testimonials/Testimonials';
 import WebDevFAQ from '@/components/WebsiteDevelopment/WebDevFAQ';
+import WhoWeBuildFor from '@/components/WebsiteDevelopment/WhoWeBuildFor';
+import PerformanceAndMarketing from '@/components/WebsiteDevelopment/PerformanceAndMarketing';
+import ClosingCTA from '@/components/WebsiteDevelopment/ClosingCTA';
 import Footer from '@/components/Home/Footer';
 import dynamic from 'next/dynamic';
 import ServiceSchema from '@/components/SEO/ServiceSchema';
@@ -71,10 +74,13 @@ export default function WebsiteDevelopmentPage() {
         <WebsiteServices />
         <FeaturedWork />
         <WebDesignGrowth />
+        <WhoWeBuildFor />
+        <PerformanceAndMarketing />
         <ProcessSection />
         <WebDesignShowcase />
         <Testimonials />
         <WebDevFAQ />
+        <ClosingCTA />
         <ContactCTA contained={true} />
         <LatestBlogsSection />
       </main>
