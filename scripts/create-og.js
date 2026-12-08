@@ -17,8 +17,21 @@ async function buildOgImage() {
     .toBuffer();
   const handLogoBase64 = 'data:image/png;base64,' + handLogoBuffer.toString('base64');
 
-  // 3. Prepare client logos for the bottom trust row
-  const clientLogos = [1, 2, 3, 4, 5, 6, 7, 8];
+  // 3. Prepare client logos for the bottom trust row.
+  //    Read from src/lib/client-logos.ts — the same list the site renders — so
+  //    this image can never show a brand that has been retired. It previously
+  //    hardcoded [1..8], which still included Cocomix (1), Dream Pharmacy (2)
+  //    and Farada (5) after they were removed from the website.
+  const clientLogosSource = fs.readFileSync(
+    path.join('src', 'lib', 'client-logos.ts'),
+    'utf8',
+  );
+  const clientLogos = [...clientLogosSource.matchAll(/\{\s*id:\s*(\d+)/g)]
+    .map((m) => Number(m[1]))
+    .slice(0, 8);
+  if (clientLogos.length === 0) {
+    throw new Error('No client logos found in src/lib/client-logos.ts');
+  }
   let clientLogosSvg = '';
   const totalLogos = clientLogos.length;
   const itemWidth = 105;

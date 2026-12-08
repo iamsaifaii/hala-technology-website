@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Hala Studio',
-  description: 'Sanity Studio for Hala Technologies',
+  description: 'Sanity Studio for Hala Technology',
   // Belt-and-braces alongside robots.ts — the CMS must never be indexed.
   robots: { index: false, follow: false, nocache: true },
 };

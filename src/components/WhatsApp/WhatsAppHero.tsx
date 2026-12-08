@@ -65,7 +65,7 @@ export default function WhatsAppHero() {
 
         {/* Subtitle */}
         <p className="font-jakarta text-[15px] sm:text-[17px] md:text-[19px] lg:text-[21px] max-w-[720px] font-medium text-white/90 leading-relaxed text-left">
-          At Hala Technologies, we help businesses transform WhatsApp from a simple chat tool into a powerful automated communication channel. Engage leads, boost response times, and drive conversions 24/7.
+          At Hala Technology, we help businesses transform WhatsApp from a simple chat tool into a powerful automated communication channel. Engage leads, boost response times, and drive conversions 24/7.
         </p>
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}

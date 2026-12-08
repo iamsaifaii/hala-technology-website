@@ -17,7 +17,9 @@ export default function ServiceSchema({
   serviceType,
   providerName = 'Hala Technology',
   providerUrl = 'https://halatechnology.ae',
-  image = 'https://halatechnology.ae/hero-images/HomeHeroimage.png',
+  // Brand image, not the hero photograph of a person at a laptop — Google uses
+  // this when choosing what to show beside the result.
+  image = 'https://halatechnology.ae/og-image.png',
 }: ServiceSchemaProps) {
   const schema = {
     '@context': 'https://schema.org',
@@ -31,6 +33,9 @@ export default function ServiceSchema({
       name: providerName,
       url: providerUrl,
       image,
+      // Same explicit logo as the site-wide LocalBusinessSchema, so every page
+      // tells Google the same thing about the brand.
+      logo: 'https://halatechnology.ae/icon.png',
       telephone: '+971 58 613 9007',
       priceRange: '$$',
       address: {

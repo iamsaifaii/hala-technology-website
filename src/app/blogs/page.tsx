@@ -13,8 +13,8 @@ const Footer = dynamic(() => import('@/components/Home/Footer'));
 const OutroMessage = dynamic(() => import('@/components/About/OutroMessage'));
 
 export const metadata: Metadata = {
-  title: 'Insights & Resources | Hala Technologies',
-  description: 'Explore the latest insights, strategies, and news on digital marketing, development, and branding from Hala Technologies.',
+  title: 'Insights & Resources | Hala Technology',
+  description: 'Explore the latest insights, strategies, and news on digital marketing, development, and branding from Hala Technology.',
   alternates: {
     canonical: 'https://halatechnology.ae/blogs',
   },

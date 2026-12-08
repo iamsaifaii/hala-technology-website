@@ -191,7 +191,7 @@ export default function Footer() {
         {/* BOTTOM SECTION */}
         <div className="border-t border-white/10 mt-16 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] sm:text-[12px] font-jakarta text-white/70 gap-6 md:gap-0 max-w-[1400px] mx-auto w-full">
           <div>
-            © {new Date().getFullYear()} Hala Technologies | All rights reserved
+            © {new Date().getFullYear()} Hala Technology | All rights reserved
           </div>
           
           <div className="flex flex-wrap items-center justify-center gap-6">

@@ -30,7 +30,7 @@ const cards = [
   {
     tag: 'Free Quote Today',
     heading: 'Get Your Free Quote Today',
-    body: 'At Hala Technologies, we provide creative Web Development Services in addition to smart branding and digital marketing strategies. Our goal is to turn your vision into reality with the best technology solutions tailored to your success.',
+    body: 'At Hala Technology, we provide creative Web Development Services in addition to smart branding and digital marketing strategies. Our goal is to turn your vision into reality with the best technology solutions tailored to your success.',
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="17 11 12 6 7 11" />

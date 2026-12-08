@@ -65,7 +65,7 @@ export default function PPCWhyChoose() {
         
         {/* Introduction Paragraph */}
         <p className="font-jakarta text-base md:text-lg text-[#555555] text-center max-w-3xl mb-14 -mt-6">
-          At Hala Technologies, we create PPC campaigns that are specific to your business’s objectives, combining creativity, data, and expertise to deliver real growth.
+          At Hala Technology, we create PPC campaigns that are specific to your business’s objectives, combining creativity, data, and expertise to deliver real growth.
         </p>
 
         {/* 5-Column Gradient Box Grid */}

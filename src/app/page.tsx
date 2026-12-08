@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description:
       'Hala Technology is a leading digital marketing agency in Dubai helping brands grow with SEO, PPC & web development. Get a free audit today.',
     url: 'https://halatechnology.ae',
-    siteName: 'Hala Technologies',
+    siteName: 'Hala Technology',
     images: [
       {
         url: 'https://halatechnology.ae/og-image.png',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'Hala Technologies - Grow your brand. Dominate the market.',
+        alt: 'Hala Technology - Grow your brand. Dominate the market.',
       },
     ],
   },

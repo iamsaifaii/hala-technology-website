@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         secureUrl: 'https://halatechnology.ae/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Case Studies - Hala Technologies',
+        alt: 'Case Studies - Hala Technology',
       },
     ],
   },

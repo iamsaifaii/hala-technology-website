@@ -58,7 +58,7 @@ export default function AIAgentFeatures() {
               "The holy grail of what enterprises are chasing - this is a game changer for marketing productivity and exponential growth."
             </p>
             <p className="text-[#111111] font-semibold text-sm">
-              — Growth Team, Hala Technologies
+              — Growth Team, Hala Technology
             </p>
           </div>
         </div>

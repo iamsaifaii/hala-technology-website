@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: seoTitle,
       description: seoDescription,
       url: canonicalUrl,
-      siteName: 'Hala Technologies',
+      siteName: 'Hala Technology',
       publishedTime: post.publishedAt,
       authors: [post.authorName || 'Hala Team'],
       images: ogImageUrl ? [{ url: ogImageUrl, width: 1200, height: 630, alt: seoTitle }] : [],

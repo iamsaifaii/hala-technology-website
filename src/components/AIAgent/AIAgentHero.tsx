@@ -67,7 +67,7 @@ export default function AIAgentHero() {
 
         {/* Subtitle */}
         <p className="font-jakarta text-[15px] sm:text-[17px] md:text-[19px] lg:text-[21px] max-w-[720px] font-medium text-white/90 leading-relaxed text-left">
-          At Hala Technologies, we empower businesses to grow smarter with next-generation AI Agents designed to transform marketing.
+          At Hala Technology, we empower businesses to grow smarter with next-generation AI Agents designed to transform marketing.
         </p>
 
         {/* Email + CTA — stacked on mobile, side-by-side on sm+ */}

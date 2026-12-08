@@ -264,7 +264,7 @@ function TriggerMockup() {
       </div>
       {/* Bot Incoming Message */}
       <div className="self-start bg-white text-[#111111] p-3 rounded-2xl rounded-tl-xs max-w-[90%] text-xs border border-gray-200">
-        Hello! Welcome to Hala Technologies. How can we help scale your business today?
+        Hello! Welcome to Hala Technology. How can we help scale your business today?
         <div className="text-[9px] text-gray-400 mt-1">10:42 AM</div>
       </div>
     </div>

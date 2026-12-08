@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description:
     'Digital marketing that delivers. Real clicks. Real customers. Grow your brand. Dominate the market.',
   keywords: ['digital marketing', 'SEO', 'web development', 'branding', 'Dubai', 'UAE'],
-  authors: [{ name: 'Hala Technologies' }],
+  authors: [{ name: 'Hala Technology' }],
   robots: {
     index: true,
     follow: true,
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_AE',
     url: BASE_URL,
-    siteName: 'Hala Technologies',
-    title: 'Hala Technologies – Scale Your Brand, Dominate the Market',
+    siteName: 'Hala Technology',
+    title: 'Hala Technology – Scale Your Brand, Dominate the Market',
     description:
       'Digital marketing that delivers. Real clicks. Real customers. Grow your brand. Dominate the market.',
     images: [
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'Hala Technologies - Grow your brand. Dominate the market.',
+        alt: 'Hala Technology - Grow your brand. Dominate the market.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hala Technologies – Scale Your Brand, Dominate the Market',
+    title: 'Hala Technology – Scale Your Brand, Dominate the Market',
     description:
       'Digital marketing that delivers. Real clicks. Real customers. Grow your brand. Dominate the market.',
     images: ['https://halatechnology.ae/og-image.png'],
